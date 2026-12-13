@@ -429,37 +429,4 @@ public final class AfIconSets {
 		R.drawable.icon_ml_extreme_snow, // 50
 	};
 
-	public static final int[] METEOCONS_MOON = {
-		R.drawable.icon_mc_moon_new,
-		R.drawable.icon_mc_moon_waxing_crescent,
-		R.drawable.icon_mc_moon_first_quarter,
-		R.drawable.icon_mc_moon_waxing_gibbous,
-		R.drawable.icon_mc_moon_full,
-		R.drawable.icon_mc_moon_waning_gibbous,
-		R.drawable.icon_mc_moon_last_quarter,
-		R.drawable.icon_mc_moon_waning_crescent,
-	};
-
-	public static final int[] METEOCONS_FLAT_MOON = {
-		R.drawable.icon_mf_moon_new,
-		R.drawable.icon_mf_moon_waxing_crescent,
-		R.drawable.icon_mf_moon_first_quarter,
-		R.drawable.icon_mf_moon_waxing_gibbous,
-		R.drawable.icon_mf_moon_full,
-		R.drawable.icon_mf_moon_waning_gibbous,
-		R.drawable.icon_mf_moon_last_quarter,
-		R.drawable.icon_mf_moon_waning_crescent,
-	};
-
-	public static final int[] METEOCONS_LINE_MOON = {
-		R.drawable.icon_ml_moon_new,
-		R.drawable.icon_ml_moon_waxing_crescent,
-		R.drawable.icon_ml_moon_first_quarter,
-		R.drawable.icon_ml_moon_waxing_gibbous,
-		R.drawable.icon_ml_moon_full,
-		R.drawable.icon_ml_moon_waning_gibbous,
-		R.drawable.icon_ml_moon_last_quarter,
-		R.drawable.icon_ml_moon_waning_crescent,
-	};
-
 }

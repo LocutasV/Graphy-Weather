@@ -78,20 +78,6 @@ for prefix,NAME,base,mapping,mono in SETS:
                 java.append('\t\t0, // %d placeholder'%code)
         java.append('\t};'); java.append('')
     print(prefix,len(names),'icons, crop',box)
-# Moon phases, order: new, waxing crescent, first quarter, waxing gibbous, full, waning gibbous, last quarter, waning crescent
-MOONS=['moon-new','moon-waxing-crescent','moon-first-quarter','moon-waxing-gibbous','moon-full','moon-waning-gibbous','moon-last-quarter','moon-waning-crescent']
-for prefix,NAME,sub,mono in [('mc','METEOCONS','monochrome',True),('mf','METEOCONS_FLAT','flat',False),('ml','METEOCONS_LINE','line',False)]:
-    base=NM+'@meteocons/svg-static/'+sub+'/'
-    ims={n:raster(base+n+'.svg',mono) for n in MOONS}
-    boxes=[im.getbbox() for im in ims.values()]
-    x0=min(b[0] for b in boxes); y0=min(b[1] for b in boxes); x1=max(b[2] for b in boxes); y1=max(b[3] for b in boxes)
-    side=max(x1-x0,y1-y0); cx=(x0+x1)/2; cy=(y0+y1)/2
-    box=(int(cx-side/2),int(cy-side/2),int(cx+side/2),int(cy+side/2))
-    for n,im in ims.items():
-        im.crop(box).resize((64,64),Image.LANCZOS).save(OUT+'icon_%s_%s.webp'%(prefix,n.replace('-','_')),'WEBP',lossless=True)
-    java.append('\tpublic static final int[] %s_MOON = {'%NAME)
-    for n in MOONS: java.append('\t\tR.drawable.icon_%s_%s,'%(prefix,n.replace('-','_')))
-    java.append('\t};'); java.append('')
 # Wind icon for the top line (Material Symbols "air"), tinted with the text color when drawn
 im=raster(NM+'@material-symbols/svg-400/rounded/air.svg',True)
 b=im.getbbox(); side=max(b[2]-b[0],b[3]-b[1]); cx=(b[0]+b[2])/2; cy=(b[1]+b[3])/2

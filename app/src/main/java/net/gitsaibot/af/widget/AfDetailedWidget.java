@@ -45,8 +45,6 @@ import android.graphics.BitmapFactory;
 import android.graphics.BitmapShader;
 import android.graphics.Canvas;
 import android.graphics.DashPathEffect;
-import android.graphics.ColorMatrix;
-import android.graphics.ColorMatrixColorFilter;
 import android.graphics.LinearGradient;
 import android.graphics.Matrix;
 import android.graphics.Paint;
@@ -123,9 +121,7 @@ public class AfDetailedWidget {
 	private int[] mPolarIcons = WEATHER_ICONS_POLAR;
 	private Paint mIconPaint = null;
 
-	/* Moon phases in the top line: icons of the chosen set, or drawn by the app when null */
-	private int[] mMoonIcons = null;
-	private boolean mMoonMonochrome = true;
+	/* Moon phases in the top line, drawn by the app */
 	private int mMoonColor = 0xFFFFFFFF;
 
 	/* Feels-like temperature area and cloud cover veil (AF Wind Widget) */
@@ -841,7 +837,6 @@ public class AfDetailedWidget {
 
 	private static final int MOON_STRIP_COUNT = 7; // current phase in the middle, 3 on each side
 	private static final int[] MOON_LEVEL_ALPHA = { 255, 150, 70 };
-	private static final float[] MOON_LEVEL_SATURATION = { 1.0f, 0.4f, 0.0f };
 
 	private float moonStepWidth() {
 		return mTextPaint.getTextSize() * 1.07f;
@@ -864,30 +859,8 @@ public class AfDetailedWidget {
 			int level = Math.min(Math.abs(offset), 2);
 			float cx = left + k * step + step / 2.0f;
 
-			if (mMoonIcons != null) {
-				Bitmap icon = BitmapFactory.decodeResource(mContext.getResources(), mMoonIcons[phase]);
-				if (icon == null) continue;
-				RectF dest = new RectF(cx - diameter / 2, centerY - diameter / 2, cx + diameter / 2, centerY + diameter / 2);
-				canvas.drawBitmap(icon, null, dest, moonBitmapPaint(level));
-			} else {
-				drawMoonShape(canvas, cx, centerY, diameter / 2.0f, phase, level);
-			}
+			drawMoonShape(canvas, cx, centerY, diameter / 2.0f, phase, level);
 		}
-	}
-
-	private Paint moonBitmapPaint(int level) {
-		Paint paint = new Paint();
-		paint.setAntiAlias(true);
-		paint.setFilterBitmap(true);
-		paint.setAlpha(MOON_LEVEL_ALPHA[level]);
-		if (mMoonMonochrome) {
-			paint.setColorFilter(new PorterDuffColorFilter(mMoonColor, PorterDuff.Mode.SRC_IN));
-		} else if (level > 0) {
-			ColorMatrix matrix = new ColorMatrix();
-			matrix.setSaturation(MOON_LEVEL_SATURATION[level]);
-			paint.setColorFilter(new ColorMatrixColorFilter(matrix));
-		}
-		return paint;
 	}
 
 	/** Moon drawn by the app: outline plus the lit part, for phase 0 (new) to 7 (waning crescent). */
@@ -1534,22 +1507,11 @@ public class AfDetailedWidget {
 	private void setupIconSet() {
 		int style = mWidgetSettings.getIconStyle();
 
-		// Moon phases follow the icon style
-		mMoonIcons = null;
-		mMoonMonochrome = true;
-		mMoonColor = mWidgetSettings.getTextColor();
-		if (style == AfWidgetSettings.ICON_STYLE_METEOCONS) {
-			mMoonIcons = AfIconSets.METEOCONS_MOON;
-			mMoonColor = mWidgetSettings.getIconColor();
-		} else if (style == AfWidgetSettings.ICON_STYLE_MATERIAL) {
-			mMoonColor = mWidgetSettings.getIconColor(); // no moon phases in Material Symbols: drawn
-		} else if (style == AfWidgetSettings.ICON_STYLE_METEOCONS_FLAT) {
-			mMoonIcons = AfIconSets.METEOCONS_FLAT_MOON;
-			mMoonMonochrome = false;
-		} else if (style == AfWidgetSettings.ICON_STYLE_METEOCONS_LINE) {
-			mMoonIcons = AfIconSets.METEOCONS_LINE_MOON;
-			mMoonMonochrome = false;
-		}
+		// Moons are drawn by the app (clearer than the icon sets' moons when small and greyed):
+		// in the icon color with the monochrome styles, in the text color otherwise
+		boolean monochromeStyle = style == AfWidgetSettings.ICON_STYLE_METEOCONS
+				|| style == AfWidgetSettings.ICON_STYLE_MATERIAL;
+		mMoonColor = monochromeStyle ? mWidgetSettings.getIconColor() : mWidgetSettings.getTextColor();
 
 		if (style == AfWidgetSettings.ICON_STYLE_METEOCONS) {
 			mDayIcons = AfIconSets.METEOCONS_DAY;
