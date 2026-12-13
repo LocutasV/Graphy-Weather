@@ -9,7 +9,7 @@ Personal fork of [AF Weather Widget](https://github.com/Gitsaibot/AF-Weather-Wid
 - **Weather source**: Open-Meteo with the Météo-France models (`meteofrance_seamless`) — free, no account or key. MET Norway is still available in the settings. The US-only NOAA source was removed.
 - **Wind**: each hour, a dot for the mean wind and a dot for the strongest gust, linked by a line and aligned with the rain bars, with a km/h scale on the right side of the graph.
 - **Strong wind threshold**: above the threshold (40 km/h by default) the dots and lines change color, and a dotted line marks the threshold.
-- **Top line**: the current wind ("Wind 18 km/h (gust 38)") replaces the sea level pressure (MSLP).
+- **Top line**: a wind icon with the current wind and gust ("2–24 km/h") replaces the sea level pressure (MSLP), and a row of seven moons shows the moon phases, today in the middle (computed on the phone, in the style of the chosen icon set).
 - **New settings** (Appearance → Wind): show wind, threshold, mean wind color, gust color and above-threshold color.
 - **Location search and time zones**: Open-Meteo instead of GeoNames (no GeoNames account needed).
 - **Feels-like temperature and cloud cover**: a shaded area between the real and feels-like temperature, and a grey veil from the top of the graph that reaches lower when it is cloudier (Appearance → Feels-like and clouds).

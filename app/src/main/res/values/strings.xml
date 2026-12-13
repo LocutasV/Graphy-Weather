@@ -34,7 +34,8 @@
 	<!-- Top bar information -->
 	<string name="top_bar_information_text">The top bar of the widget is used to indicate information for the current time.\n
 
-    	\n\u2022 The current mean wind and gust speed are given in km/h. When wind is hidden, the Mean-Sea-Level-Pressure (MSLP) is shown instead, in hectopascals.
+    	\n\u2022 After the wind icon: current mean wind and gust speed, in km/h ("2–24 km/h"). When wind is hidden, the Mean-Sea-Level-Pressure (MSLP) is shown instead, in hectopascals.
+    	\n\u2022 The row of moons shows the moon phases, today\'s phase bright in the middle, the phases before and after on each side. The new moon is the empty circle.
     	\n\u2022 Relative Humidity (RH) is given as a percentage.
     	\n\u2022 The number to the right of the relative humidity is the precipitation scaling, as described in the previous paragraph.
     	\n\u2022 The number in the parenthesis after the location name indicates the current temperature at that location.
@@ -297,9 +298,9 @@
 	<string name="wind_color_title">Mean wind color</string>
 	<string name="gust_color_title">Gust color</string>
 	<string name="wind_strong_color_title">Color above threshold</string>
-	<string name="wind_top">Wind %1$d km/h (gust %2$d)</string>
-	<string name="wind_top_short">Wind %1$d/%2$d</string>
-	<string name="wind_top_no_gust">Wind %1$d km/h</string>
+	<string name="wind_top">%1$d–%2$d km/h</string>
+	<string name="wind_top_short">%1$d–%2$d</string>
+	<string name="wind_top_no_gust">%1$d km/h</string>
 	<!-- Settings backup and restore -->
 	<string name="export_settings_title">Back up settings</string>
 	<string name="export_settings_summary">Save the settings and locations to a file</string>
@@ -327,5 +328,10 @@
 	<string name="cloud_cover_summary_on">Grey veil from the top, lower when cloudier</string>
 	<string name="cloud_cover_summary_off">Hidden</string>
 	<string name="cloud_color_title">Cloud veil color</string>
+	<!-- Moon phases -->
+	<string name="moon_phases_enabled_bool" translatable="false">moon_phases_enabled_bool</string>
+	<string name="moon_phases_title">Show moon phases</string>
+	<string name="moon_phases_summary_on">Seven moons in the top line, today in the middle</string>
+	<string name="moon_phases_summary_off">Hidden</string>
 
 </resources>

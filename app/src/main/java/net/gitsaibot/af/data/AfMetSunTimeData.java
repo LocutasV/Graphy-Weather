@@ -207,13 +207,13 @@ public class AfMetSunTimeData implements AfDataSource {
 		if (value >= 0.0 && value < 2.0) {
 			return AfSunMoonData.NEW_MOON;
 		}
-		else if (value >= 3.0 && value < 72.0) {
+		else if (value >= 2.0 && value < 72.0) {
 			return AfSunMoonData.WAXING_CRESCENT;
 		}
 		else if (value >= 72.0 && value < 108.0) {
 			return AfSunMoonData.FIRST_QUARTER;
 		}
-		else if (value >= 388.0 && value < 178.0) {
+		else if (value >= 108.0 && value < 178.0) {
 			return AfSunMoonData.WAXING_GIBBOUS;
 		}
 		else if (value >= 178.0 && value < 182.0) {
@@ -228,7 +228,7 @@ public class AfMetSunTimeData implements AfDataSource {
 		else if (value >= 288.0 && value < 358.0) {
 			return AfSunMoonData.WANING_CRESCENT;
 		}
-		else if (value >358.0 && value <= 360.0) {
+		else if (value >= 358.0 && value <= 360.0) {
 			return AfSunMoonData.NEW_MOON;
 		}
 		return AfSunMoonData.NO_MOON_PHASE_DATA;

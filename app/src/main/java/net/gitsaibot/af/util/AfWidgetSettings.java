@@ -103,6 +103,7 @@ public class AfWidgetSettings {
 		settings.put(context.getString(R.string.wind_enabled_bool), Boolean.TRUE);
 		settings.put(context.getString(R.string.feels_like_enabled_bool), Boolean.TRUE);
 		settings.put(context.getString(R.string.cloud_cover_enabled_bool), Boolean.TRUE);
+		settings.put(context.getString(R.string.moon_phases_enabled_bool), Boolean.TRUE);
 		
 		AfWidgetSettings afWidgetSettings = new AfWidgetSettings(context);
 		afWidgetSettings.mSettings = settings;
@@ -393,6 +394,11 @@ public class AfWidgetSettings {
 
 	public boolean drawFeelsLike() {
 		Boolean value = getBooleanSetting(mContext.getString(R.string.feels_like_enabled_bool));
+		return value == null || value;
+	}
+
+	public boolean drawMoonPhases() {
+		Boolean value = getBooleanSetting(mContext.getString(R.string.moon_phases_enabled_bool));
 		return value == null || value;
 	}
 

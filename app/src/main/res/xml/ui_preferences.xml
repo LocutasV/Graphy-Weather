@@ -168,6 +168,15 @@
                     android:entryValues="@array/icon_style_code"
                     android:defaultValue="1" />
 
+                <CheckBoxPreference
+                    android:key="@string/moon_phases_enabled_bool"
+                    android:title="@string/moon_phases_title"
+                    android:layout="@layout/preference_title_checkbox"
+                    android:persistent="true"
+                    android:defaultValue="true"
+                    android:summaryOn="@string/moon_phases_summary_on"
+                    android:summaryOff="@string/moon_phases_summary_off" />
+
                 <net.gitsaibot.af.ColorPreference
                     android:key="@string/icon_color_int"
                     android:title="@string/icon_color_title"

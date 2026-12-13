@@ -30,6 +30,7 @@ import net.gitsaibot.af.SunMoonData;
 import net.gitsaibot.af.util.AfLocationInfo;
 import net.gitsaibot.af.util.AfWidgetInfo;
 import net.gitsaibot.af.util.AfWidgetSettings;
+import net.gitsaibot.af.util.AfMoon;
 import net.gitsaibot.af.util.CatmullRomSpline;
 import net.gitsaibot.af.util.Cubic;
 import net.gitsaibot.af.util.Cubic.CubicResult;
@@ -44,6 +45,8 @@ import android.graphics.BitmapFactory;
 import android.graphics.BitmapShader;
 import android.graphics.Canvas;
 import android.graphics.DashPathEffect;
+import android.graphics.ColorMatrix;
+import android.graphics.ColorMatrixColorFilter;
 import android.graphics.LinearGradient;
 import android.graphics.Matrix;
 import android.graphics.Paint;
@@ -119,6 +122,11 @@ public class AfDetailedWidget {
 	private int[] mNightIcons = WEATHER_ICONS_NIGHT;
 	private int[] mPolarIcons = WEATHER_ICONS_POLAR;
 	private Paint mIconPaint = null;
+
+	/* Moon phases in the top line: icons of the chosen set, or drawn by the app when null */
+	private int[] mMoonIcons = null;
+	private boolean mMoonMonochrome = true;
+	private int mMoonColor = 0xFFFFFFFF;
 
 	/* Feels-like temperature area and cloud cover veil (AF Wind Widget) */
 	private Paint mFeelsLikeAbovePaint, mFeelsLikeBelowPaint, mCloudPaint;
@@ -829,6 +837,106 @@ public class AfDetailedWidget {
 		}
 	}
 
+	/* ---------- Top line: wind icon and moon phases (AF Wind Widget) ---------- */
+
+	private static final int MOON_STRIP_COUNT = 7; // current phase in the middle, 3 on each side
+	private static final int[] MOON_LEVEL_ALPHA = { 255, 150, 70 };
+	private static final float[] MOON_LEVEL_SATURATION = { 1.0f, 0.4f, 0.0f };
+
+	private float moonStepWidth() {
+		return mTextPaint.getTextSize() * 1.07f;
+	}
+
+	private float moonStripWidth() {
+		return MOON_STRIP_COUNT * moonStepWidth();
+	}
+
+	/** Seven moons centred on today's phase: today bright, neighbours medium, the others greyed. */
+	private void drawMoonStrip(Canvas canvas, float left, float centerY) {
+		int current = AfMoon.phaseIndex(System.currentTimeMillis());
+		float step = moonStepWidth();
+		float diameter = mTextPaint.getTextSize() * 0.85f;
+		int half = MOON_STRIP_COUNT / 2;
+
+		for (int k = 0; k < MOON_STRIP_COUNT; k++) {
+			int offset = k - half;
+			int phase = ((current + offset) % AfMoon.NUM_PHASES + AfMoon.NUM_PHASES) % AfMoon.NUM_PHASES;
+			int level = Math.min(Math.abs(offset), 2);
+			float cx = left + k * step + step / 2.0f;
+
+			if (mMoonIcons != null) {
+				Bitmap icon = BitmapFactory.decodeResource(mContext.getResources(), mMoonIcons[phase]);
+				if (icon == null) continue;
+				RectF dest = new RectF(cx - diameter / 2, centerY - diameter / 2, cx + diameter / 2, centerY + diameter / 2);
+				canvas.drawBitmap(icon, null, dest, moonBitmapPaint(level));
+			} else {
+				drawMoonShape(canvas, cx, centerY, diameter / 2.0f, phase, level);
+			}
+		}
+	}
+
+	private Paint moonBitmapPaint(int level) {
+		Paint paint = new Paint();
+		paint.setAntiAlias(true);
+		paint.setFilterBitmap(true);
+		paint.setAlpha(MOON_LEVEL_ALPHA[level]);
+		if (mMoonMonochrome) {
+			paint.setColorFilter(new PorterDuffColorFilter(mMoonColor, PorterDuff.Mode.SRC_IN));
+		} else if (level > 0) {
+			ColorMatrix matrix = new ColorMatrix();
+			matrix.setSaturation(MOON_LEVEL_SATURATION[level]);
+			paint.setColorFilter(new ColorMatrixColorFilter(matrix));
+		}
+		return paint;
+	}
+
+	/** Moon drawn by the app: outline plus the lit part, for phase 0 (new) to 7 (waning crescent). */
+	private void drawMoonShape(Canvas canvas, float cx, float cy, float r, int phase, int level) {
+		int color = (mMoonColor & 0x00FFFFFF) | (MOON_LEVEL_ALPHA[level] << 24);
+
+		Paint ring = new Paint();
+		ring.setAntiAlias(true);
+		ring.setStyle(Paint.Style.STROKE);
+		ring.setStrokeWidth(Math.max(1.0f, r * 0.16f));
+		ring.setColor(color);
+
+		Paint lit = buildFillPaint(color, true);
+		RectF oval = new RectF(cx - r, cy - r, cx + r, cy + r);
+
+		if (phase == 4) {
+			canvas.drawCircle(cx, cy, r, lit);
+		} else if (phase != 0) {
+			boolean waxing = phase < 4;
+			Path halfDisc = new Path();
+			halfDisc.addArc(oval, waxing ? -90 : 90, 180); // right half when waxing, left half when waning
+			halfDisc.close();
+
+			Path litPath = halfDisc;
+			if (phase != 2 && phase != 6) {
+				float rx = r * (float) Math.abs(Math.cos(Math.toRadians(phase * 45.0)));
+				Path terminator = new Path();
+				terminator.addOval(new RectF(cx - rx, cy - r, cx + rx, cy + r), Path.Direction.CW);
+				boolean crescent = phase == 1 || phase == 7;
+				litPath = new Path();
+				litPath.op(halfDisc, terminator, crescent ? Path.Op.DIFFERENCE : Path.Op.UNION);
+			}
+			canvas.drawPath(litPath, lit);
+		}
+		canvas.drawCircle(cx, cy, r, ring);
+	}
+
+	private void drawTopWindIcon(Canvas canvas, float left, float baseline) {
+		Bitmap icon = BitmapFactory.decodeResource(mContext.getResources(), R.drawable.icon_top_wind);
+		if (icon == null) return;
+		float size = mTextPaint.getTextSize() * 0.9f;
+		float top = baseline - mTextPaint.getTextSize() * 0.8f;
+		Paint paint = new Paint();
+		paint.setAntiAlias(true);
+		paint.setFilterBitmap(true);
+		paint.setColorFilter(new PorterDuffColorFilter(mWidgetSettings.getTextColor(), PorterDuff.Mode.SRC_IN));
+		canvas.drawBitmap(icon, null, new RectF(left, top, left + size, top + size), paint);
+	}
+
 	private void drawInfoText(Canvas canvas, Float pressure, Float humidity, Float temperature, Float windSpeed, Float windGust)
 	{
 		float topTextSidePadding = mDP;
@@ -877,6 +985,11 @@ public class AfDetailedWidget {
 		
 		String ellipsis = "...";
 		String spacing = "       ";
+
+		float textSize = mTextPaint.getTextSize();
+		float windIconWidth = showWind ? textSize * 1.1f : 0.0f;
+		boolean showMoons = mWidgetSettings.drawMoonPhases();
+		float moonSpace = showMoons ? moonStripWidth() + textSize : 0.0f;
 		
 		boolean isMeasuring = true;
 		int measureState = 0;
@@ -887,7 +1000,8 @@ public class AfDetailedWidget {
 							   mTextPaint.measureText(rainScaleString) +
 							   mTextPaint.measureText(locationName) +
 							   mTextPaint.measureText(temperatureString) +
-							   mTextPaint.measureText(spacing)) // Spacing between strings
+							   mTextPaint.measureText(spacing) + // Spacing between strings
+							   windIconWidth + moonSpace)
 		{
 			switch (measureState) {
 			case 0:
@@ -911,6 +1025,14 @@ public class AfDetailedWidget {
 				measureState++;
 				break;
 			case 2:
+				// Not enough room: drop the moon phases before shortening the location name
+				if (showMoons) {
+					showMoons = false;
+					moonSpace = 0.0f;
+				}
+				measureState++;
+				break;
+			case 3:
 				if (locationName.isEmpty()) {
 					isMeasuring = false;
 					break;
@@ -919,12 +1041,12 @@ public class AfDetailedWidget {
 				measureState++;
 			default:
 				locationName = locationName.substring(0, locationName.length() - 1);
-				if (measureState > locationName.length() + 2) isMeasuring = false;
+				if (measureState > locationName.length() + 3) isMeasuring = false;
 				break;
 			}
 		}
 		
-		if (measureState == 3) {
+		if (measureState == 4) {
 			locationName = locationName + ellipsis;
 		}
 
@@ -944,11 +1066,19 @@ public class AfDetailedWidget {
 			sb.append(rainScaleString);
 		}
 		
+		float baseline = mBackgroundRect.top + mTextPaint.getTextSize();
+		float leftStart = mGraphRect.left + topTextSidePadding;
+		if (showWind) {
+			drawTopWindIcon(canvas, leftStart, baseline);
+		}
+
+		String leftText = sb.toString();
 		mTextPaint.setTextAlign(Align.LEFT);
-		canvas.drawText(sb.toString(),
-				mGraphRect.left + topTextSidePadding,
-				mBackgroundRect.top + mTextPaint.getTextSize(),
+		canvas.drawText(leftText,
+				leftStart + windIconWidth,
+				baseline,
 				mTextPaint);
+		float leftEnd = leftStart + windIconWidth + mTextPaint.measureText(leftText);
 		
 		sb.setLength(0);
 		sb.append(locationName);
@@ -968,11 +1098,22 @@ public class AfDetailedWidget {
 					temperatureUnit));
 		}
 
+		String rightText = sb.toString();
 		mTextPaint.setTextAlign(Align.RIGHT);
-		canvas.drawText(sb.toString(),
+		canvas.drawText(rightText,
 				mGraphRect.right - topTextSidePadding,
-				mBackgroundRect.top + mTextPaint.getTextSize(),
+				baseline,
 				mTextPaint);
+
+		if (showMoons) {
+			// Centred in the free space between the two texts
+			float rightStart = mGraphRect.right - topTextSidePadding - mTextPaint.measureText(rightText);
+			float stripWidth = moonStripWidth();
+			float left = (leftEnd + rightStart - stripWidth) / 2.0f;
+			if (left >= leftEnd + textSize * 0.4f && left + stripWidth <= rightStart - textSize * 0.4f) {
+				drawMoonStrip(canvas, left, baseline - textSize * 0.36f);
+			}
+		}
 	}
 	
 	private void drawRainPaths(Canvas canvas, Path minRainPath, Path maxRainPath)
@@ -1392,6 +1533,24 @@ public class AfDetailedWidget {
 
 	private void setupIconSet() {
 		int style = mWidgetSettings.getIconStyle();
+
+		// Moon phases follow the icon style
+		mMoonIcons = null;
+		mMoonMonochrome = true;
+		mMoonColor = mWidgetSettings.getTextColor();
+		if (style == AfWidgetSettings.ICON_STYLE_METEOCONS) {
+			mMoonIcons = AfIconSets.METEOCONS_MOON;
+			mMoonColor = mWidgetSettings.getIconColor();
+		} else if (style == AfWidgetSettings.ICON_STYLE_MATERIAL) {
+			mMoonColor = mWidgetSettings.getIconColor(); // no moon phases in Material Symbols: drawn
+		} else if (style == AfWidgetSettings.ICON_STYLE_METEOCONS_FLAT) {
+			mMoonIcons = AfIconSets.METEOCONS_FLAT_MOON;
+			mMoonMonochrome = false;
+		} else if (style == AfWidgetSettings.ICON_STYLE_METEOCONS_LINE) {
+			mMoonIcons = AfIconSets.METEOCONS_LINE_MOON;
+			mMoonMonochrome = false;
+		}
+
 		if (style == AfWidgetSettings.ICON_STYLE_METEOCONS) {
 			mDayIcons = AfIconSets.METEOCONS_DAY;
 			mNightIcons = AfIconSets.METEOCONS_NIGHT;
