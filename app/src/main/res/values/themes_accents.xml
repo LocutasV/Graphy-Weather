@@ -1,0 +1,111 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Surcouches de couleur d'accent de l'app, une par accent du kit graphisme.
+     « Système » est défini dans values-v31 (couleur du téléphone, Android 12+) ;
+     avant Android 12, il vaut Sarcelle. -->
+<resources>
+    <style name="Accent.Sarcelle" parent="">
+        <item name="colorPrimary">@color/kit_sarcelle</item>
+        <item name="colorAccent">@color/kit_sarcelle</item>
+        <item name="colorOnPrimary">@color/kit_sarcelle_sur_accent</item>
+        <item name="colorPrimaryContainer">@color/kit_sarcelle_doux</item>
+        <item name="colorOnPrimaryContainer">@color/kit_sarcelle_texte_doux</item>
+        <item name="colorSecondary">@color/kit_sarcelle</item>
+        <item name="colorOnSecondary">@color/kit_sarcelle_sur_accent</item>
+        <item name="colorSecondaryContainer">@color/kit_sarcelle_doux</item>
+        <item name="colorOnSecondaryContainer">@color/kit_sarcelle_texte_doux</item>
+        <item name="colorTertiary">@color/kit_sarcelle</item>
+        <item name="colorOnTertiary">@color/kit_sarcelle_sur_accent</item>
+        <item name="colorTertiaryContainer">@color/kit_sarcelle_doux</item>
+        <item name="colorOnTertiaryContainer">@color/kit_sarcelle_texte_doux</item>
+    </style>
+    <style name="Accent.Bleu" parent="">
+        <item name="colorPrimary">@color/kit_bleu</item>
+        <item name="colorAccent">@color/kit_bleu</item>
+        <item name="colorOnPrimary">@color/kit_bleu_sur_accent</item>
+        <item name="colorPrimaryContainer">@color/kit_bleu_doux</item>
+        <item name="colorOnPrimaryContainer">@color/kit_bleu_texte_doux</item>
+        <item name="colorSecondary">@color/kit_bleu</item>
+        <item name="colorOnSecondary">@color/kit_bleu_sur_accent</item>
+        <item name="colorSecondaryContainer">@color/kit_bleu_doux</item>
+        <item name="colorOnSecondaryContainer">@color/kit_bleu_texte_doux</item>
+        <item name="colorTertiary">@color/kit_bleu</item>
+        <item name="colorOnTertiary">@color/kit_bleu_sur_accent</item>
+        <item name="colorTertiaryContainer">@color/kit_bleu_doux</item>
+        <item name="colorOnTertiaryContainer">@color/kit_bleu_texte_doux</item>
+    </style>
+    <style name="Accent.Prune" parent="">
+        <item name="colorPrimary">@color/kit_prune</item>
+        <item name="colorAccent">@color/kit_prune</item>
+        <item name="colorOnPrimary">@color/kit_prune_sur_accent</item>
+        <item name="colorPrimaryContainer">@color/kit_prune_doux</item>
+        <item name="colorOnPrimaryContainer">@color/kit_prune_texte_doux</item>
+        <item name="colorSecondary">@color/kit_prune</item>
+        <item name="colorOnSecondary">@color/kit_prune_sur_accent</item>
+        <item name="colorSecondaryContainer">@color/kit_prune_doux</item>
+        <item name="colorOnSecondaryContainer">@color/kit_prune_texte_doux</item>
+        <item name="colorTertiary">@color/kit_prune</item>
+        <item name="colorOnTertiary">@color/kit_prune_sur_accent</item>
+        <item name="colorTertiaryContainer">@color/kit_prune_doux</item>
+        <item name="colorOnTertiaryContainer">@color/kit_prune_texte_doux</item>
+    </style>
+    <style name="Accent.Cuivre" parent="">
+        <item name="colorPrimary">@color/kit_cuivre</item>
+        <item name="colorAccent">@color/kit_cuivre</item>
+        <item name="colorOnPrimary">@color/kit_cuivre_sur_accent</item>
+        <item name="colorPrimaryContainer">@color/kit_cuivre_doux</item>
+        <item name="colorOnPrimaryContainer">@color/kit_cuivre_texte_doux</item>
+        <item name="colorSecondary">@color/kit_cuivre</item>
+        <item name="colorOnSecondary">@color/kit_cuivre_sur_accent</item>
+        <item name="colorSecondaryContainer">@color/kit_cuivre_doux</item>
+        <item name="colorOnSecondaryContainer">@color/kit_cuivre_texte_doux</item>
+        <item name="colorTertiary">@color/kit_cuivre</item>
+        <item name="colorOnTertiary">@color/kit_cuivre_sur_accent</item>
+        <item name="colorTertiaryContainer">@color/kit_cuivre_doux</item>
+        <item name="colorOnTertiaryContainer">@color/kit_cuivre_texte_doux</item>
+    </style>
+    <style name="Accent.Ocre" parent="">
+        <item name="colorPrimary">@color/kit_ocre</item>
+        <item name="colorAccent">@color/kit_ocre</item>
+        <item name="colorOnPrimary">@color/kit_ocre_sur_accent</item>
+        <item name="colorPrimaryContainer">@color/kit_ocre_doux</item>
+        <item name="colorOnPrimaryContainer">@color/kit_ocre_texte_doux</item>
+        <item name="colorSecondary">@color/kit_ocre</item>
+        <item name="colorOnSecondary">@color/kit_ocre_sur_accent</item>
+        <item name="colorSecondaryContainer">@color/kit_ocre_doux</item>
+        <item name="colorOnSecondaryContainer">@color/kit_ocre_texte_doux</item>
+        <item name="colorTertiary">@color/kit_ocre</item>
+        <item name="colorOnTertiary">@color/kit_ocre_sur_accent</item>
+        <item name="colorTertiaryContainer">@color/kit_ocre_doux</item>
+        <item name="colorOnTertiaryContainer">@color/kit_ocre_texte_doux</item>
+    </style>
+    <style name="Accent.Vert" parent="">
+        <item name="colorPrimary">@color/kit_vert</item>
+        <item name="colorAccent">@color/kit_vert</item>
+        <item name="colorOnPrimary">@color/kit_vert_sur_accent</item>
+        <item name="colorPrimaryContainer">@color/kit_vert_doux</item>
+        <item name="colorOnPrimaryContainer">@color/kit_vert_texte_doux</item>
+        <item name="colorSecondary">@color/kit_vert</item>
+        <item name="colorOnSecondary">@color/kit_vert_sur_accent</item>
+        <item name="colorSecondaryContainer">@color/kit_vert_doux</item>
+        <item name="colorOnSecondaryContainer">@color/kit_vert_texte_doux</item>
+        <item name="colorTertiary">@color/kit_vert</item>
+        <item name="colorOnTertiary">@color/kit_vert_sur_accent</item>
+        <item name="colorTertiaryContainer">@color/kit_vert_doux</item>
+        <item name="colorOnTertiaryContainer">@color/kit_vert_texte_doux</item>
+    </style>
+    <style name="Accent.Systeme" parent="">
+        <item name="colorPrimary">@color/kit_sarcelle</item>
+        <item name="colorAccent">@color/kit_sarcelle</item>
+        <item name="colorOnPrimary">@color/kit_sarcelle_sur_accent</item>
+        <item name="colorPrimaryContainer">@color/kit_sarcelle_doux</item>
+        <item name="colorOnPrimaryContainer">@color/kit_sarcelle_texte_doux</item>
+        <item name="colorSecondary">@color/kit_sarcelle</item>
+        <item name="colorOnSecondary">@color/kit_sarcelle_sur_accent</item>
+        <item name="colorSecondaryContainer">@color/kit_sarcelle_doux</item>
+        <item name="colorOnSecondaryContainer">@color/kit_sarcelle_texte_doux</item>
+        <item name="colorTertiary">@color/kit_sarcelle</item>
+        <item name="colorOnTertiary">@color/kit_sarcelle_sur_accent</item>
+        <item name="colorTertiaryContainer">@color/kit_sarcelle_doux</item>
+        <item name="colorOnTertiaryContainer">@color/kit_sarcelle_texte_doux</item>
+    </style>
+</resources>

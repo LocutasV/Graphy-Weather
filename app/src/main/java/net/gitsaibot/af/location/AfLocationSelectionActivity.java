@@ -34,7 +34,13 @@ import net.gitsaibot.af.R;
 
 import java.util.List;
 
-public class AfLocationSelectionActivity extends AppCompatActivity implements View.OnClickListener {
+public class AfLocationSelectionActivity extends net.gitsaibot.af.kit.KitActivity implements View.OnClickListener {
+
+	@Override
+	protected boolean bordABord() {
+		return false; // écran repris de l'app d'origine : il garde sa mise en page
+	}
+
 
     private LocationViewModel locationViewModel;
     private SimpleCursorAdapter mAdapter;

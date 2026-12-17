@@ -615,7 +615,17 @@ public class AfUtils {
 	)
 		throws IOException
 	{
-		String orientation = landscape ? "landscape" : "portrait";
+		return storeBitmap(context, bitmap, appWidgetId, time, landscape, true);
+	}
+
+	/** Enregistre l'image du widget ; la version jour et la version nuit ont chacune leur fichier. */
+	public static Uri storeBitmap(
+			Context context, Bitmap bitmap,
+			int appWidgetId, long time, boolean landscape, boolean nuit
+	)
+		throws IOException
+	{
+		String orientation = (landscape ? "landscape" : "portrait") + (nuit ? "" : "-day");
 		String fileName = context.getString(R.string.bufferImageFileName, appWidgetId, time, orientation);
 		
 		BufferedOutputStream out = null;

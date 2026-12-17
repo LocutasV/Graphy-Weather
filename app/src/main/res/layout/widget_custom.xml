@@ -5,6 +5,7 @@
 		android:layout_height="match_parent"
 		android:gravity="center_vertical|center_horizontal">
 
+	<!-- Version jour et version nuit : l'écran d'accueil affiche celle du thème du téléphone (layout-night). -->
 	<ImageView
 			android:id="@+id/widgetImagePortrait"
 			android:layout_width="match_parent"
@@ -15,6 +16,22 @@
 
 	<ImageView
 			android:id="@+id/widgetImageLandscape"
+			android:layout_width="match_parent"
+			android:layout_height="match_parent"
+			android:scaleType="fitCenter"
+			android:visibility="gone"
+			android:contentDescription="@string/contentDescriptionLandscapeImage" />
+
+	<ImageView
+			android:id="@+id/widgetImagePortraitNight"
+			android:layout_width="match_parent"
+			android:layout_height="match_parent"
+			android:scaleType="fitCenter"
+			android:visibility="gone"
+			android:contentDescription="@string/contentDescriptionPortraitImage" />
+
+	<ImageView
+			android:id="@+id/widgetImageLandscapeNight"
 			android:layout_width="match_parent"
 			android:layout_height="match_parent"
 			android:scaleType="fitCenter"

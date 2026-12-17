@@ -20,12 +20,9 @@ fun getKey(key: String): String {
 // Build number from GitHub Actions, so every new APK installs as an update
 val buildNumber = (System.getenv("GITHUB_RUN_NUMBER") ?: "0").toInt()
 
-// Signing key: kept in signing/ so every build is signed the same way (updates install over the old version)
-val signingProperties = Properties().apply {
-    val f = rootProject.file("signing/keystore.properties")
-    if (f.exists()) FileInputStream(f).use { load(it) }
-}
-val signingKeystoreFile = rootProject.file("signing/afwind-release.keystore")
+// Clé de signature : fournie par les Secrets GitHub (variables d'environnement), jamais rangée dans le dépôt.
+// Sans elle (copie du dépôt, ordinateur), l'APK est signé avec la clé de débogage et ne remplace pas l'app installée.
+val releaseKeystore = System.getenv("AFWIND_KEYSTORE_FILE")?.let { file(it) }?.takeIf { it.exists() }
 
 android {
     namespace = "net.gitsaibot.af"
@@ -43,18 +40,18 @@ android {
 
     signingConfigs {
         create("release") {
-            if (signingKeystoreFile.exists()) {
-                storeFile = signingKeystoreFile
-                storePassword = signingProperties.getProperty("storePassword")
-                keyAlias = signingProperties.getProperty("keyAlias")
-                keyPassword = signingProperties.getProperty("keyPassword")
+            if (releaseKeystore != null) {
+                storeFile = releaseKeystore
+                storePassword = System.getenv("AFWIND_STORE_PASSWORD")
+                keyAlias = System.getenv("AFWIND_KEY_ALIAS")
+                keyPassword = System.getenv("AFWIND_KEY_PASSWORD")
             }
         }
     }
 
     buildTypes {
         release {
-            signingConfig = if (signingKeystoreFile.exists()) signingConfigs.getByName("release")
+            signingConfig = if (releaseKeystore != null) signingConfigs.getByName("release")
                             else signingConfigs.getByName("debug")
             // Remove unused library code and resources: much smaller APK
             isMinifyEnabled = true
@@ -91,6 +88,8 @@ android {
 }
 
 dependencies {
+    // Kit graphisme commun : couleurs @color/kit_…, police Outfit et textes @string/kit_…
+    implementation(project(":kit-base"))
     implementation("androidx.core:core:1.17.0")
     implementation("androidx.appcompat:appcompat:1.7.1")
     implementation("androidx.constraintlayout:constraintlayout:2.2.1")

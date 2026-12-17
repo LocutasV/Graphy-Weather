@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Couleur d'accent « Système » : la couleur principale du téléphone (Material You, Android 12+). -->
+<resources>
+    <color name="accent_systeme">@android:color/system_accent1_600</color>
+    <color name="accent_systeme_sur">@android:color/system_accent1_0</color>
+    <color name="accent_systeme_doux">@android:color/system_accent1_100</color>
+    <color name="accent_systeme_texte_doux">@android:color/system_accent1_800</color>
+</resources>

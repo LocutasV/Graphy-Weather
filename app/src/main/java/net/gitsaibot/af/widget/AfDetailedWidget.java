@@ -196,6 +196,16 @@ public class AfDetailedWidget {
 	}
 
     public Bitmap render(int width, int height, boolean isLandscape) throws AfWidgetDrawException {
+        return render(width, height, isLandscape, true);
+    }
+
+    /**
+     * Dessine le widget en version nuit ([nuit] vrai) ou jour : le fond et les couleurs restées
+     * par défaut suivent alors le thème du téléphone (kit graphisme).
+     */
+    public Bitmap render(int width, int height, boolean isLandscape, boolean nuit) throws AfWidgetDrawException {
+        mWidgetSettings.setNuit(nuit);
+        setupPaints();
         setupWidgetDimensions(width, height);
 
         float referenceHeight = 100.0f * mDP;

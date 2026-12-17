@@ -28,6 +28,57 @@ public class AfWidgetSettings {
 	private Context mContext;
 	private Map<String, Object> mSettings;
 
+	/** Fond du widget (kit graphisme) : opaque, semi-transparent (50 %) ou transparent. */
+	public static final String FOND_OPAQUE = "opaque";
+	public static final String FOND_SEMI = "semi";
+	public static final String FOND_TRANSPARENT = "transparent";
+
+	/**
+	 * Le widget est dessiné deux fois, en version jour et en version nuit ; l'écran d'accueil
+	 * affiche celle qui correspond au thème du téléphone. Les couleurs restées à leur valeur par
+	 * défaut prennent alors les couleurs du kit graphisme pour ce thème.
+	 */
+	private boolean mNuit = true;
+
+	public void setNuit(boolean nuit) {
+		mNuit = nuit;
+	}
+
+	/** Couleur du kit graphisme dans le thème clair ou sombre demandé. */
+	private int couleurKit(int res) {
+		android.content.res.Configuration conf = new android.content.res.Configuration(mContext.getResources().getConfiguration());
+		conf.uiMode = (conf.uiMode & ~android.content.res.Configuration.UI_MODE_NIGHT_MASK)
+				| (mNuit ? android.content.res.Configuration.UI_MODE_NIGHT_YES : android.content.res.Configuration.UI_MODE_NIGHT_NO);
+		return mContext.createConfigurationContext(conf).getColor(res);
+	}
+
+	/** En version jour, une couleur restée à sa valeur par défaut (prévue pour un fond foncé) est remplacée. */
+	private int selonTheme(int couleur, int defautRes, int couleurJour) {
+		if (mNuit) return couleur;
+		return couleur == ContextCompat.getColor(mContext, defautRes) ? couleurJour : couleur;
+	}
+
+	/** Remplace l'opacité d'une couleur. */
+	private static int avecOpacite(int couleur, int alpha) {
+		return (couleur & 0x00FFFFFF) | (alpha << 24);
+	}
+
+	/** Fond choisi ; un ancien widget sans ce réglage le déduit de l'opacité de son ancienne couleur de fond. */
+	public String getFond() {
+		String v = getStringSetting(mContext.getString(R.string.background_style_string));
+		if (FOND_OPAQUE.equals(v) || FOND_SEMI.equals(v) || FOND_TRANSPARENT.equals(v)) return v;
+		Integer ancienne = getIntegerSetting(mContext.getString(R.string.background_color_int));
+		if (ancienne == null) ancienne = ContextCompat.getColor(mContext, R.color.background);
+		return fondDepuisOpacite((ancienne >>> 24) & 0xFF);
+	}
+
+	/** 90 % d'opacité et plus : opaque ; de 40 à 89 % : semi-transparent ; en dessous : transparent. */
+	public static String fondDepuisOpacite(int alpha) {
+		if (alpha >= 230) return FOND_OPAQUE;
+		if (alpha >= 102) return FOND_SEMI;
+		return FOND_TRANSPARENT;
+	}
+
 	Set<String> mFloatKeys = new HashSet<>();
 	Set<String> mIntegerKeys = new HashSet<>();
 
@@ -315,22 +366,24 @@ public class AfWidgetSettings {
 		return color;
 	}
 	
+	/** Fond : la couleur de carte du kit graphisme (claire le jour, foncée la nuit), à l'opacité choisie. */
 	public int getBackgroundColor() {
-		Integer color = getIntegerSetting(mContext.getString(R.string.background_color_int));
-		if (color == null) color = ContextCompat.getColor(mContext, R.color.background);
-		return color;
+		int carte = couleurKit(io.github.auborddulit.kit.base.R.color.kit_carte);
+		String fond = getFond();
+		int alpha = FOND_OPAQUE.equals(fond) ? 255 : FOND_SEMI.equals(fond) ? 128 : 0;
+		return avecOpacite(carte, alpha);
 	}
 	
 	public int getTextColor() {
 		Integer color = getIntegerSetting(mContext.getString(R.string.text_color_int));
 		if (color == null) color = ContextCompat.getColor(mContext, R.color.text);
-		return color;
+		return selonTheme(color, R.color.text, couleurKit(io.github.auborddulit.kit.base.R.color.kit_texte));
 	}
 	
 	public int getPatternColor() {
 		Integer color = getIntegerSetting(mContext.getString(R.string.pattern_color_int));
 		if (color == null) color = ContextCompat.getColor(mContext, R.color.pattern);
-		return color;
+		return selonTheme(color, R.color.pattern, avecOpacite(couleurKit(io.github.auborddulit.kit.base.R.color.kit_texte), 0x7F));
 	}
 	
 	public int getDayColor() {
@@ -348,13 +401,13 @@ public class AfWidgetSettings {
 	public int getGridColor() {
 		Integer color = getIntegerSetting(mContext.getString(R.string.grid_color_int));
 		if (color == null) color = ContextCompat.getColor(mContext, R.color.grid);
-		return color;
+		return selonTheme(color, R.color.grid, avecOpacite(couleurKit(io.github.auborddulit.kit.base.R.color.kit_texte), 0x33));
 	}
 	
 	public int getGridOutlineColor() {
 		Integer color = getIntegerSetting(mContext.getString(R.string.grid_outline_color_int));
 		if (color == null) color = ContextCompat.getColor(mContext, R.color.grid_outline);
-		return color;
+		return selonTheme(color, R.color.grid_outline, couleurKit(io.github.auborddulit.kit.base.R.color.kit_texte_secondaire));
 	}
 	
 	public int getMaxRainColor() {
@@ -389,7 +442,7 @@ public class AfWidgetSettings {
 	public int getIconColor() {
 		Integer color = getIntegerSetting(mContext.getString(R.string.icon_color_int));
 		if (color == null) color = ContextCompat.getColor(mContext, R.color.icon);
-		return color;
+		return selonTheme(color, R.color.icon, couleurKit(io.github.auborddulit.kit.base.R.color.kit_texte));
 	}
 
 	public boolean drawFeelsLike() {
@@ -410,7 +463,7 @@ public class AfWidgetSettings {
 	public int getCloudColor() {
 		Integer color = getIntegerSetting(mContext.getString(R.string.cloud_color_int));
 		if (color == null) color = ContextCompat.getColor(mContext, R.color.cloud_veil);
-		return color;
+		return selonTheme(color, R.color.cloud_veil, avecOpacite(couleurKit(io.github.auborddulit.kit.base.R.color.kit_texte_secondaire), 0x30));
 	}
 
 	public boolean drawWind() {

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Bouton rond de l'accueil : cercle gris du kit de 44 dp avec l'icône au milieu -->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:width="44dp" android:height="44dp" android:gravity="center">
+        <shape android:shape="oval">
+            <solid android:color="@color/kit_carte" />
+        </shape>
+    </item>
+    <item android:width="24dp" android:height="24dp" android:gravity="center" android:drawable="@drawable/ic_reglages" />
+</layer-list>

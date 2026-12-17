@@ -81,4 +81,15 @@
         <item>Landscape (locked)</item>
     </string-array>
 
+    <!-- Fond du widget (kit graphisme) -->
+    <string-array name="fond_noms">
+        <item>@string/kit_fond_opaque</item>
+        <item>@string/kit_fond_semi</item>
+        <item>@string/kit_fond_transparent</item>
+    </string-array>
+    <string-array name="fond_valeurs" translatable="false">
+        <item>opaque</item>
+        <item>semi</item>
+        <item>transparent</item>
+    </string-array>
 </resources>

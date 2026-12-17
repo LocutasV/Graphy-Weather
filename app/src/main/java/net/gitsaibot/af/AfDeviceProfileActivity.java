@@ -34,12 +34,18 @@ import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.content.ContextCompat;
 import androidx.core.text.HtmlCompat;
 
-public class AfDeviceProfileActivity extends AppCompatActivity
+public class AfDeviceProfileActivity extends net.gitsaibot.af.kit.KitActivity
 		implements OnCheckedChangeListener,
 				   OnClickListener,
 				   OnItemSelectedListener,
 				   OnKeyListener
 {
+
+	@Override
+	protected boolean bordABord() {
+		return false; // écran repris de l'app d'origine : il garde sa mise en page
+	}
+
 	private static final String TAG = "AfDeviceProfileActivity";
 	
 	private int mNumColumns;
