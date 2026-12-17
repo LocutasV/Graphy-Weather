@@ -50,7 +50,7 @@
     <string name="top_bar_information">Informationen in der oberen Leiste</string>
     <string name="location_search_error_toast">Bei der Suche ist ein Fehler aufgetreten.</string>
     <string name="location_search_invalid_request_toast">Fehler: Ungültige Suchanfrage</string>
-    <string name="title_configure">AF Wetter: Widget konfigurieren</string>
+    <string name="title_configure">AF Wind Widget</string>
     <string name="dialog_search_location">Suche nach Standort</string>
     <string name="precipitation_units_invalid_number_toast">Die Niederschlagsskalierung muss eine Zahl sein.</string>
     <string name="precipitation_units_invalid_range_toast">Die Niederschlagsskalierung muss größer als Null und kleiner als 100 sein.</string>

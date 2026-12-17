@@ -877,7 +877,8 @@ public class AfProvider extends ContentProvider {
 		}
 		
 		String orientation = pathSegments.get(3);
-		if (orientation == null || !(orientation.equals("portrait") || orientation.equals("landscape")))
+		if (orientation == null || !(orientation.equals("portrait") || orientation.equals("landscape")
+				|| orientation.equals("portrait-day") || orientation.equals("landscape-day")))
 		{
 			String errorMessage = "Invalid orientation parameter. (orientation=" + orientation + ")";
 			Log.d(TAG, "openFile(): " + errorMessage);

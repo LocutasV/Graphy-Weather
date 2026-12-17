@@ -6,15 +6,14 @@ import android.appwidget.AppWidgetManager;
 import android.content.ContentUris;
 import android.content.Context;
 import android.content.Intent;
+import android.content.SharedPreferences;
 import android.net.Uri;
 import android.os.Bundle;
+import android.os.Handler;
+import android.os.Looper;
 import android.util.Log;
-import android.view.Gravity;
-import android.view.LayoutInflater;
 import android.view.View;
-import android.view.ViewGroup;
 import android.widget.Button;
-import android.widget.LinearLayout;
 import android.widget.Toast;
 
 import androidx.activity.result.ActivityResultLauncher;
@@ -22,6 +21,7 @@ import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.annotation.NonNull;
 import androidx.preference.Preference;
 import androidx.preference.PreferenceFragmentCompat;
+import androidx.preference.PreferenceManager;
 
 import net.gitsaibot.af.location.AfLocationSelectionActivity;
 
@@ -131,6 +131,7 @@ public class AfPreferenceFragment extends PreferenceFragmentCompat implements
                             AfLocationInfo afLocationInfo = AfLocationInfo.build(getActivity().getApplicationContext(), locationUri);
                             mAfWidgetInfo.setViewInfo(afLocationInfo, AfProvider.AfViews.TYPE_DETAILED);
                             Log.d(TAG, "onActivityResult(): locationInfo=" + afLocationInfo);
+                            programmerApplication();
                         } catch (Exception e) {
                             Toast.makeText(getContext(), "Failed to set up location info", Toast.LENGTH_SHORT).show();
                             Log.d(TAG, "onActivityResult(): Failed to get location data.");
@@ -200,75 +201,93 @@ public class AfPreferenceFragment extends PreferenceFragmentCompat implements
         } else {
             mAfSettings.initializePreferencesNewWidget();
         }
-    }
-
-    @NonNull
-    @Override
-    public View onCreateView(@NonNull LayoutInflater inflater, ViewGroup container, Bundle savedInstanceState) {
-        LinearLayout v = (LinearLayout) super.onCreateView(inflater, container, savedInstanceState);
-
-        mAddWidgetButton = new Button(getActivity().getApplicationContext());
-        mAddWidgetButton.setText(mActionEdit ? getString(R.string.apply_changes) : getString(R.string.add_widget));
-
-        LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.MATCH_PARENT);
-        params.gravity = Gravity.BOTTOM;
-        params.topMargin = 50;
-
-        v.addView(mAddWidgetButton);
-        mAddWidgetButton.setLayoutParams(params);
-        mAddWidgetButton.setOnClickListener(new View.OnClickListener() {
-            public void onClick(View v) {
-
-                Context mContext = getActivity().getApplicationContext();
-
-                if (mAfWidgetInfo.getViewInfo() == null || mAfWidgetInfo.getViewInfo().getLocationInfo() == null) {
-                    Toast.makeText(mContext, getString(R.string.must_select_location), Toast.LENGTH_SHORT).show();
-
-                }
-
-                Log.d(TAG, "onClick(): " + mAfWidgetInfo.toString());
-                mAfWidgetInfo.commit(mContext);
-                Log.d(TAG, "onClick(): Committed=" + mAfWidgetInfo.toString());
-
-                boolean isProviderModified = mAfSettings.isProviderPreferenceModified();
-                boolean globalSettingModified = mAfSettings.saveAllPreferences(mActivateCalibrationMode);
-
-                PendingIntent configurationIntent = AfUtils.buildConfigurationIntent(mContext, mAfWidgetInfo.getWidgetUri());
-                AfUtils.updateWidgetRemoteViews(mContext, mAfWidgetInfo.getAppWidgetId(), getString(R.string.widget_loading), true, configurationIntent);
-
-                Uri widgetUri = mAfWidgetInfo.getWidgetUri();
-
-                if (isProviderModified || globalSettingModified) {
-                    AfWorkManager.enqueueWork(
-                            mContext,
-                            new Intent(isProviderModified
-                                    ? AfWorker.ACTION_UPDATE_ALL_PROVIDER_CHANGE
-                                    : AfWorker.ACTION_UPDATE_ALL)
-                                    .setData(widgetUri));
-                } else {
-                    AfWorkManager.enqueueWork(
-                            mContext,
-                            new Intent(AfWorker.ACTION_UPDATE_WIDGET).setData(widgetUri));
-                }
-
-                Intent resultIntent = new Intent();
-                resultIntent.putExtra(AppWidgetManager.EXTRA_APPWIDGET_ID, mAfWidgetInfo.getAppWidgetId());
-                getActivity().setResult(Activity.RESULT_OK, resultIntent);
-
-                if(getActivity() != null & !(mAfWidgetInfo.getViewInfo() == null || mAfWidgetInfo.getViewInfo().getLocationInfo() == null)) {
-                    getActivity().finish();
-                }
-
-            }
-        });
-
-        return v;
+        PreferenceManager.getDefaultSharedPreferences(requireContext()).registerOnSharedPreferenceChangeListener(mEcoute);
     }
 
     @Override
     public void onViewCreated(@NonNull View view, Bundle savedInstanceState) {
         super.onViewCreated(view, savedInstanceState);
         requireActivity().setTitle(getString(R.string.title_configure));
+        net.gitsaibot.af.kit.KitCartes.appliquer(this);
+
+        // Bouton du kit en bas : « Ajouter le widget » pour un nouveau widget ; pour un widget déjà posé,
+        // les changements s'appliquent tout de suite et « Enregistrer » ferme simplement l'écran.
+        mAddWidgetButton = requireActivity().findViewById(R.id.add_widget_button);
+        if (mAddWidgetButton != null) {
+            mAddWidgetButton.setText(mActionEdit ? getString(R.string.enregistrer)
+                    : getString(io.github.auborddulit.kit.base.R.string.kit_ajouter_widget));
+            mAddWidgetButton.setOnClickListener(v -> appliquer(true));
+        }
+    }
+
+    /**
+     * Enregistre les réglages du widget et le redessine. [fermer] : c'est le bouton du bas,
+     * qui termine aussi l'écran (s'il y a un lieu).
+     */
+    private void appliquer(boolean fermer) {
+        if (getActivity() == null || mAfWidgetInfo == null || mAfSettings == null) return;
+        Context mContext = getActivity().getApplicationContext();
+
+        boolean sansLieu = mAfWidgetInfo.getViewInfo() == null || mAfWidgetInfo.getViewInfo().getLocationInfo() == null;
+        if (sansLieu && fermer) {
+            net.gitsaibot.af.kit.Ecrans.bandeau(getActivity(), getString(R.string.must_select_location));
+        }
+
+        Log.d(TAG, "appliquer(): " + mAfWidgetInfo.toString());
+        mAfWidgetInfo.commit(mContext);
+
+        boolean isProviderModified = mAfSettings.isProviderPreferenceModified();
+        boolean globalSettingModified = mAfSettings.saveAllPreferences(mActivateCalibrationMode);
+
+        if (fermer) {
+            PendingIntent configurationIntent = AfUtils.buildConfigurationIntent(mContext, mAfWidgetInfo.getWidgetUri());
+            AfUtils.updateWidgetRemoteViews(mContext, mAfWidgetInfo.getAppWidgetId(), getString(R.string.widget_loading), true, configurationIntent);
+        }
+
+        Uri widgetUri = mAfWidgetInfo.getWidgetUri();
+
+        if (isProviderModified || globalSettingModified) {
+            AfWorkManager.enqueueWork(
+                    mContext,
+                    new Intent(isProviderModified
+                            ? AfWorker.ACTION_UPDATE_ALL_PROVIDER_CHANGE
+                            : AfWorker.ACTION_UPDATE_ALL)
+                            .setData(widgetUri));
+        } else {
+            AfWorkManager.enqueueWork(
+                    mContext,
+                    new Intent(AfWorker.ACTION_UPDATE_WIDGET).setData(widgetUri));
+        }
+
+        Intent resultIntent = new Intent();
+        resultIntent.putExtra(AppWidgetManager.EXTRA_APPWIDGET_ID, mAfWidgetInfo.getAppWidgetId());
+        getActivity().setResult(Activity.RESULT_OK, resultIntent);
+
+        if (fermer && !sansLieu) {
+            getActivity().finish();
+        }
+    }
+
+    /** Réglage direct : pour un widget déjà posé, chaque changement est appliqué peu après (regroupé). */
+    private final Handler mAttente = new Handler(Looper.getMainLooper());
+    private final Runnable mAppliquerEnDirect = () -> appliquer(false);
+    private final SharedPreferences.OnSharedPreferenceChangeListener mEcoute = (prefs, cle) -> programmerApplication();
+
+    private void programmerApplication() {
+        if (!mActionEdit || mAfWidgetInfo == null) return;
+        mAttente.removeCallbacks(mAppliquerEnDirect);
+        mAttente.postDelayed(mAppliquerEnDirect, 600);
+    }
+
+    @Override
+    public void onDestroy() {
+        PreferenceManager.getDefaultSharedPreferences(requireContext()).unregisterOnSharedPreferenceChangeListener(mEcoute);
+        // Un changement en attente est appliqué avant de quitter
+        if (mAttente.hasCallbacks(mAppliquerEnDirect)) {
+            mAttente.removeCallbacks(mAppliquerEnDirect);
+            appliquer(false);
+        }
+        super.onDestroy();
     }
 
     /**
@@ -335,10 +354,10 @@ public class AfPreferenceFragment extends PreferenceFragmentCompat implements
             if (out == null) throw new Exception("No output stream");
             String json = AfSettingsBackup.buildBackup(context, getCurrentLocation());
             out.write(json.getBytes(StandardCharsets.UTF_8));
-            Toast.makeText(context, getString(R.string.export_settings_done_toast), Toast.LENGTH_SHORT).show();
+            net.gitsaibot.af.kit.Ecrans.bandeau(requireActivity(), getString(R.string.export_settings_done_toast));
         } catch (Exception e) {
             Log.d(TAG, "exportSettings() failed: " + e);
-            Toast.makeText(context, getString(R.string.export_settings_failed_toast), Toast.LENGTH_LONG).show();
+            net.gitsaibot.af.kit.Ecrans.bandeau(requireActivity(), getString(R.string.export_settings_failed_toast));
         }
     }
 
@@ -353,12 +372,12 @@ public class AfPreferenceFragment extends PreferenceFragmentCompat implements
                 mLocationPref.setSummary(result.selectedLocation.getTitle());
             }
 
-            Toast.makeText(context,
-                    getString(R.string.import_settings_done_toast, result.numLocationsAdded),
-                    Toast.LENGTH_LONG).show();
+            net.gitsaibot.af.kit.Ecrans.bandeau(requireActivity(),
+                    getString(R.string.import_settings_done_toast, result.numLocationsAdded));
+            programmerApplication();
         } catch (Exception e) {
             Log.d(TAG, "importSettings() failed: " + e);
-            Toast.makeText(context, getString(R.string.import_settings_failed_toast), Toast.LENGTH_LONG).show();
+            net.gitsaibot.af.kit.Ecrans.bandeau(requireActivity(), getString(R.string.import_settings_failed_toast));
         }
     }
 

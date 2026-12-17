@@ -1,15 +1,19 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- Android 12+ : « Système » prend la couleur du téléphone (surcouche Accent.Systeme). -->
 <resources>
-
-	<style name="BaseTheme" parent="Theme.Material3.DynamicColors.DayNight">
-		<item name="android:statusBarColor">@android:color/transparent</item>
-		<item name="colorPreferenceStyle">@style/ColorPreference</item>
-		<item name="preferenceTheme">@style/Theme.AppCompat</item>
-		<item name="preferenceFragmentCompatStyle">@style/AppSettings.Fragment.Material</item>
-	</style>
-
-	<style name="AppSettings.Fragment.Material" parent="PreferenceFragment.Material">
-		<item name="allowDividerAfterLastItem">false</item>
-	</style>
-
+    <style name="Accent.Systeme" parent="">
+        <item name="colorPrimary">@color/accent_systeme</item>
+        <item name="colorOnPrimary">@color/accent_systeme_sur</item>
+        <item name="colorPrimaryContainer">@color/accent_systeme_doux</item>
+        <item name="colorOnPrimaryContainer">@color/accent_systeme_texte_doux</item>
+        <item name="colorSecondary">@color/accent_systeme</item>
+        <item name="colorOnSecondary">@color/accent_systeme_sur</item>
+        <item name="colorSecondaryContainer">@color/accent_systeme_doux</item>
+        <item name="colorOnSecondaryContainer">@color/accent_systeme_texte_doux</item>
+        <item name="colorTertiary">@color/accent_systeme</item>
+        <item name="colorOnTertiary">@color/accent_systeme_sur</item>
+        <item name="colorTertiaryContainer">@color/accent_systeme_doux</item>
+        <item name="colorOnTertiaryContainer">@color/accent_systeme_texte_doux</item>
+        <item name="colorAccent">@color/accent_systeme</item>
+    </style>
 </resources>

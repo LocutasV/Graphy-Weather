@@ -255,6 +255,11 @@ public class AfUpdate {
     }
 
     private Uri renderWidget(AfDetailedWidget widget, boolean isLandscape) throws AfWidgetDrawException, IOException {
+        return renderWidget(widget, isLandscape, true);
+    }
+
+    /** Une image par thème : l'écran d'accueil choisit seul la version jour ou nuit (layout-night). */
+    private Uri renderWidget(AfDetailedWidget widget, boolean isLandscape, boolean nuit) throws AfWidgetDrawException, IOException {
         Point dimensions;
 
         Point exactDimensions = mAfSettings.getExactDimensions(mAfWidgetInfo.getAppWidgetId(), isLandscape);
@@ -269,8 +274,8 @@ public class AfUpdate {
             dimensions = mAfSettings.getStandardPixelDimensions(mAfWidgetInfo.getNumColumns(), mAfWidgetInfo.getNumRows(), isLandscape, true);
         }
 
-        Bitmap bitmap = widget.render(dimensions.x, dimensions.y, isLandscape);
-        return AfUtils.storeBitmap(mContext, bitmap, mAfWidgetInfo.getAppWidgetId(), mCurrentUtcTime, isLandscape);
+        Bitmap bitmap = widget.render(dimensions.x, dimensions.y, isLandscape, nuit);
+        return AfUtils.storeBitmap(mContext, bitmap, mAfWidgetInfo.getAppWidgetId(), mCurrentUtcTime, isLandscape, nuit);
     }
 
     private void updateWidgetRemoteViews(AfDetailedWidget afDetailedWidget) throws AfWidgetDrawException, IOException
@@ -280,36 +285,44 @@ public class AfUpdate {
         RemoteViews updateView;
 
         if (orientationMode == AfUtils.ORIENTATION_PORTRAIT_FIXED) {
-            Uri portraitUri = renderWidget(afDetailedWidget, false);
+            Uri portraitNightUri = renderWidget(afDetailedWidget, false, true);
+            Uri portraitDayUri = renderWidget(afDetailedWidget, false, false);
             updateView = new RemoteViews(mContext.getPackageName(),
                     mAfSettings.getCachedUseSpecificDimensions()
                     ? R.layout.widget_custom_fixed
                     : R.layout.widget_large_tiny_portrait);
-            updateView.setImageViewUri(R.id.widgetImage, portraitUri);
+            updateView.setImageViewUri(R.id.widgetImage, portraitDayUri);
+            updateView.setImageViewUri(R.id.widgetImageNight, portraitNightUri);
             Log.d(TAG, "Updating portrait mode");
         }
         else if (orientationMode == AfUtils.ORIENTATION_LANDSCAPE_FIXED)
         {
-            Uri landscapeUri = renderWidget(afDetailedWidget, true);
+            Uri landscapeNightUri = renderWidget(afDetailedWidget, true, true);
+            Uri landscapeDayUri = renderWidget(afDetailedWidget, true, false);
             updateView = new RemoteViews(mContext.getPackageName(),
                     mAfSettings.getCachedUseSpecificDimensions()
                     ? R.layout.widget_custom_fixed
                     : R.layout.widget_large_tiny_landscape);
-            updateView.setImageViewUri(R.id.widgetImage, landscapeUri);
+            updateView.setImageViewUri(R.id.widgetImage, landscapeDayUri);
+            updateView.setImageViewUri(R.id.widgetImageNight, landscapeNightUri);
             Log.d(TAG, "Updating landscape mode");
         }
         else
         {
-            Uri portraitUri = renderWidget(afDetailedWidget, false);
-            Uri landscapeUri = renderWidget(afDetailedWidget, true);
+            Uri portraitDayUri = renderWidget(afDetailedWidget, false, false);
+            Uri portraitNightUri = renderWidget(afDetailedWidget, false, true);
+            Uri landscapeDayUri = renderWidget(afDetailedWidget, true, false);
+            Uri landscapeNightUri = renderWidget(afDetailedWidget, true, true);
 
             updateView = new RemoteViews(mContext.getPackageName(),
                     mAfSettings.getCachedUseSpecificDimensions()
                     ? R.layout.widget_custom
                     : R.layout.widget_large_tiny);
 
-            updateView.setImageViewUri(R.id.widgetImagePortrait, portraitUri);
-            updateView.setImageViewUri(R.id.widgetImageLandscape, landscapeUri);
+            updateView.setImageViewUri(R.id.widgetImagePortrait, portraitDayUri);
+            updateView.setImageViewUri(R.id.widgetImageLandscape, landscapeDayUri);
+            updateView.setImageViewUri(R.id.widgetImagePortraitNight, portraitNightUri);
+            updateView.setImageViewUri(R.id.widgetImageLandscapeNight, landscapeNightUri);
 
             Log.d(TAG, "Updating both portrait and landscape mode");
         }

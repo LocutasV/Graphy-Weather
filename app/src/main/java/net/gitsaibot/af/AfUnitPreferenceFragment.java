@@ -45,6 +45,7 @@ public class AfUnitPreferenceFragment extends PreferenceFragmentCompat implement
     @Override
     public void onViewCreated(@NonNull View view, Bundle savedInstanceState) {
         super.onViewCreated(view, savedInstanceState);
+        net.gitsaibot.af.kit.KitCartes.appliquer(this);
         requireActivity().setTitle(getString(R.string.unit_settings_title));
     }
 

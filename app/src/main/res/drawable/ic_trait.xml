@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Icône au trait d'AF Wind (même dessin que branding/arcticons/af_wind.svg). Couleur : celle du texte. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="40dp" android:height="40dp" android:viewportWidth="48" android:viewportHeight="48"
+    android:tint="@color/kit_texte">
+    <path android:strokeColor="#FFFFFFFF" android:strokeWidth="1.4" android:strokeLineCap="round" android:strokeLineJoin="round"
+        android:pathData="M6 17.5h22a5 5 0 1 0-5-5M6 24.5h30a5 5 0 1 1-5 5M10 31.5h12M30 12.5a8 8 0 0 1 12.5 4" />
+</vector>

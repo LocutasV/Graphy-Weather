@@ -8,7 +8,9 @@
 	<uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
 
 	<application
+			android:name=".AfApp"
 			android:icon="@mipmap/ic_launcher"
+			android:localeConfig="@xml/locales_config"
 			android:label="@string/widget_name"
 			android:description="@string/app_description"
 			android:theme="@style/AfTheme"
@@ -40,7 +42,7 @@
         		android:excludeFromRecents="true" />
         
         <activity android:name="net.gitsaibot.af.AfIntro"
-        		android:label="AF Wind Widget"
+        		android:label="@string/nom_app"
         		android:taskAffinity="net.gitsaibot.af.intro"
         		android:excludeFromRecents="true"
 				android:exported="true">
@@ -53,6 +55,17 @@
 		
 		</activity>
         
+        <!-- Réglages de l'app et À propos (kit graphisme) -->
+        <activity android:name="net.gitsaibot.af.ReglagesActivity"
+        		android:label="@string/kit_reglages"
+        		android:taskAffinity="net.gitsaibot.af.intro"
+        		android:exported="false" />
+
+        <activity android:name="net.gitsaibot.af.AProposActivity"
+        		android:label="@string/kit_a_propos"
+        		android:taskAffinity="net.gitsaibot.af.intro"
+        		android:exported="false" />
+
         <provider android:name="net.gitsaibot.af.AfProvider" android:authorities="${applicationId}" android:exported="true" />
         
     	<receiver android:name="net.gitsaibot.af.AfWidget" android:label="@string/widget_name"
@@ -87,6 +100,16 @@
 				<action android:name="net.gitsaibot.af.ACCEPT_LANDSCAPE_VERTICAL_CALIBRATION" />
     		</intent-filter>
     	</receiver>
+
+		<!-- Langue choisie dans les réglages, gardée aussi avant Android 13 (AppCompat) -->
+		<service
+			android:name="androidx.appcompat.app.AppLocalesMetadataHolderService"
+			android:enabled="false"
+			android:exported="false">
+			<meta-data
+				android:name="autoStoreLocales"
+				android:value="true" />
+		</service>
 
 	</application>
 

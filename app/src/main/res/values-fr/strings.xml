@@ -1,0 +1,217 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Textes en français (tutoiement, comme le kit graphisme). -->
+<resources xmlns:tools="http://schemas.android.com/tools" tools:ignore="TypographyEllipsis">
+
+    <string name="app_description">Widget météo 4x1 : les prévisions détaillées des 24 prochaines heures, avec le vent et les rafales.</string>
+    <string name="widget_loading">Chargement d’AF Wind…</string>
+
+	<!-- Ancienne aide détaillée -->
+	<string name="quick_start">Pour commencer</string>
+	<string name="temperature_graph">Courbe des températures</string>
+	<string name="precipitation">Pluie</string>
+	<string name="top_bar_information">Ligne du haut</string>
+	<string name="wind_help_title">Vent et rafales</string>
+	<string name="intro_text">Après l’installation, ajoute le widget sur ton écran d’accueil. La première fois, il suffit de choisir le lieu à afficher. Les derniers réglages enregistrés servent pour chaque nouveau widget.</string>
+	<string name="temperature_graph_text">La courbe montre la température des 24 prochaines heures, à partir de la prochaine heure pleine. Là où les données n’existent que toutes les 3 heures, l’axe du temps suit ces données.\n</string>
+	<string name="precipitation_text">La pluie s’affiche en barres bleues : plus la barre est haute, plus il pleut. Chaque case de la grille vaut une quantité de pluie, indiquée dans la ligne du haut (en général 1 mm, ou 0,05 pouce). Une barre de quatre cases vaut donc 4 mm.\n
+		\nLes barres pleines montrent la pluie minimale prévue, les barres hachurées la pluie maximale.</string>
+	<string name="top_bar_information_text">La ligne du haut donne les informations du moment.\n
+    	\n\u2022 Après l’icône du vent : le vent moyen et les rafales actuels, en km/h (« 2–24 km/h »). Si le vent est masqué, c’est la pression au niveau de la mer qui s’affiche, en hectopascals.
+    	\n\u2022 Les lunes montrent les phases de la lune : aujourd’hui au milieu, les jours d’avant et d’après de chaque côté. La nouvelle lune est le cercle vide.
+    	\n\u2022 L’humidité relative (RH) est en pourcentage.
+    	\n\u2022 Le nombre à droite de l’humidité est l’échelle de pluie décrite plus haut.
+    	\n\u2022 Le nombre entre parenthèses après le nom du lieu est la température actuelle.</string>
+	<string name="wind_help_text">Les données viennent des modèles de Météo-France (AROME, puis ARPEGE) via Open-Meteo.\n
+    	\n\u2022 Chaque heure, un point montre le vent moyen et un second la rafale la plus forte, reliés par un trait. Les vitesses sont en km/h, avec l’échelle à droite.
+    	\n\u2022 Au-dessus du seuil de vent fort (40 km/h par défaut), les points et les traits changent de couleur, et un pointillé marque le seuil.\n
+		\nLe seuil et les couleurs se changent dans Apparence du widget, rubrique Vent.\n
+		\n\u2022 La zone ombrée sous la courbe descend jusqu’à la température ressentie (vent et humidité compris).
+		\n\u2022 Le voile gris en haut montre les nuages : plus il descend, plus c’est couvert.</string>
+
+	<!-- Lieux -->
+	<string name="location_settings_title">Choisir un lieu</string>
+	<string name="button_add_location">Ajouter un lieu</string>
+	<string name="location_list_row_latitude">Latitude :</string>
+	<string name="location_list_row_longitude">Longitude :</string>
+	<string name="location_list_context_title">Lieu : %s</string>
+	<string name="location_list_context_edit">Renommer</string>
+ 	<string name="location_list_context_delete">Supprimer</string>
+ 	<string name="invalid_search_input_toast">Recherche impossible, essaie avec d’autres mots.</string>
+ 	<string name="location_search_results_select_dialog_title">Choisis un lieu</string>
+ 	<string name="location_search_no_results">Aucun résultat, essaie avec d’autres mots.</string>
+ 	<string name="location_empty_search_string_toast">Tape le nom d’un lieu.</string>
+	<string name="location_search_progress_dialog_title">Un instant…</string>
+ 	<string name="location_search_progress_dialog_message">Recherche…</string>
+ 	<string name="location_search_no_connection_toast">Pas de connexion Internet.</string>
+	<string name="location_search_error_toast">La recherche n’a pas abouti.</string>
+	<string name="location_search_invalid_request_toast">La recherche n’a pas été comprise.</string>
+
+ 	<string name="widget_no_weather_data">Pas de données météo.</string>
+ 	<string name="widget_failed_to_draw">Le widget n’a pas pu être dessiné</string>
+	<string name="must_select_location">Choisis d’abord un lieu</string>
+
+	<string name="title_configure">Widget AF Wind</string>
+	<string name="button_add_widget_label">Ajouter le widget</string>
+	<string name="location_selector_no_items_title">Aucun lieu pour l’instant</string>
+	<string name="dialog_search_location">Chercher un lieu</string>
+
+	<string name="dialog_color_alpha">Opacité :</string>
+	<string name="dialog_color_code">Code couleur HTML :</string>
+	<string name="input_hex_color">Code couleur</string>
+	<string name="select_color">Choisir la couleur</string>
+	<string name="color_picker">Couleur</string>
+	<string name="hex_input">Code hexadécimal</string>
+
+	<string name="apply_changes">Appliquer</string>
+	<string name="add_widget">Ajouter le widget</string>
+
+	<!-- Unités -->
+	<string name="unit_settings_title">Unités</string>
+	<string name="unit_settings_summary">Température, pluie et échelle de pluie</string>
+	<string name="temperature_units_title">Température</string>
+	<string name="precipitation_units_title">Pluie</string>
+	<string name="precipitation_units_mm">Millimètres</string>
+	<string name="precipitation_units_inches">Pouces</string>
+	<string name="precipitation_units_invalid_number_toast">L’échelle de pluie doit être un nombre.</string>
+	<string name="precipitation_units_invalid_range_toast">L’échelle de pluie doit être entre 0 et 100 (0 exclu).</string>
+	<string name="precipitation_scaling_title_mm">Millimètres par case</string>
+	<string name="precipitation_scaling_title_inches">Pouces par case</string>
+
+	<!-- Apparence du widget -->
+	<string name="ui_settings_title">Apparence du widget</string>
+	<string name="ui_settings_summary">Fond, couleurs, vent, icônes</string>
+	<string name="ui_settings_category_widget">Widget</string>
+	<string name="background_color_title">Couleur du fond</string>
+	<string name="pattern_color_title">Couleur des hachures</string>
+	<string name="text_color_title">Couleur du texte</string>
+	<string name="top_text_visibility_title">Ligne du haut</string>
+	<string name="top_text_visibility_never">Jamais</string>
+	<string name="top_text_visibility_landscape_only">En paysage seulement</string>
+	<string name="top_text_visibility_portrait_only">En portrait seulement</string>
+	<string name="top_text_visibility_always">Toujours</string>
+
+	<string name="ui_settings_category_border">Bordure</string>
+	<string name="border_enabled_title">Bordure du widget</string>
+	<string name="border_enabled_summary_on">Bordure affichée</string>
+	<string name="border_enabled_summary_off">Sans bordure</string>
+	<string name="border_color_title">Couleur de la bordure</string>
+	<string name="border_thickness_title">Épaisseur de la bordure</string>
+	<string name="border_thickness_invalid_number_toast">L’épaisseur doit être un nombre.</string>
+	<string name="border_thickness_invalid_range_toast">L’épaisseur doit être entre 0 et 20 (20 exclu).</string>
+	<string name="border_rounding_title">Arrondi des coins</string>
+	<string name="border_rounding_invalid_number_toast">L’arrondi doit être un nombre.</string>
+	<string name="border_rounding_invalid_range_toast">L’arrondi doit être entre 0 et 20 (20 exclu).</string>
+
+	<string name="ui_settings_category_day_effect">Jour et nuit</string>
+	<string name="day_effect_title">Effet jour et nuit</string>
+	<string name="day_effect_summary_on">Le fond change entre le jour et la nuit</string>
+	<string name="day_effect_summary_off">Fond identique jour et nuit</string>
+	<string name="day_color_title">Fond le jour</string>
+	<string name="night_color_title">Fond la nuit</string>
+
+	<string name="ui_settings_category_grid">Grille</string>
+	<string name="grid_color_title">Couleur de la grille</string>
+	<string name="grid_outline_color_title">Couleur du contour</string>
+
+	<string name="ui_settings_category_indicator">Couleurs des repères</string>
+	<string name="max_rain_color_title">Pluie maximale</string>
+	<string name="min_rain_color_title">Pluie minimale</string>
+	<string name="above_freezing_color_title">Au-dessus de 0 °C</string>
+	<string name="below_freezing_color_title">En dessous de 0 °C</string>
+
+	<!-- Mise à jour -->
+	<string name="system_settings_title">Mise à jour</string>
+	<string name="system_settings_summary">Source des données, fréquence, Wi-Fi ou données mobiles</string>
+	<string name="provider_title">Source des données</string>
+	<string name="awake_only_title">Seulement téléphone allumé</string>
+	<string name="awake_only_summary_on">Le téléphone n’est pas réveillé pour mettre à jour la météo.</string>
+	<string name="awake_only_summary_off">La météo se met à jour même téléphone en veille.</string>
+	<string name="wifi_only_title">Wi-Fi seulement</string>
+	<string name="wifi_only_summary_on">La météo ne se met à jour qu’en Wi-Fi.</string>
+	<string name="wifi_only_summary_off">La météo se met à jour avec toute connexion.</string>
+	<string name="update_rate_title">Fréquence</string>
+	<string name="update_rate_summary">Tous les combien la météo est récupérée</string>
+
+	<!-- Profils d’écran -->
+	<string name="device_profiles_title">Profils d’écran</string>
+	<string name="device_profiles_summary">Taille exacte du widget</string>
+	<string name="device_profiles_model">Modèle : </string>
+	<string name="device_profiles_orientation_mode">Orientation :</string>
+	<string name="device_profiles_activate_specific_dimensions">Utiliser une taille propre à ce téléphone</string>
+	<string name="device_profiles_calibrate_button">Calibrer</string>
+
+	<!-- Vent et rafales -->
+	<string name="ui_settings_category_wind">Vent</string>
+	<string name="wind_enabled_title">Afficher le vent</string>
+	<string name="wind_enabled_summary_on">Vent et rafales affichés</string>
+	<string name="wind_enabled_summary_off">Vent masqué</string>
+	<string name="wind_threshold_title">Seuil de vent fort</string>
+	<string name="wind_threshold_summary">%1$s km/h</string>
+	<string name="wind_threshold_invalid_number_toast">Le seuil doit être un nombre.</string>
+	<string name="wind_threshold_invalid_range_toast">Le seuil doit être entre 1 et 200 km/h.</string>
+	<string name="wind_color_title">Couleur du vent moyen</string>
+	<string name="gust_color_title">Couleur des rafales</string>
+	<string name="wind_strong_color_title">Couleur au-dessus du seuil</string>
+	<string name="wind_top">%1$d–%2$d km/h</string>
+	<string name="wind_top_short">%1$d–%2$d</string>
+	<string name="wind_top_no_gust">%1$d km/h</string>
+
+	<!-- Sauvegarde -->
+	<string name="export_settings_title">Sauvegarder</string>
+	<string name="export_settings_summary">Réglages et lieux, dans un fichier</string>
+	<string name="import_settings_title">Restaurer</string>
+	<string name="import_settings_summary">Depuis un fichier sauvegardé</string>
+	<string name="export_settings_done_toast">Réglages sauvegardés</string>
+	<string name="export_settings_failed_toast">La sauvegarde n’a pas pu être écrite</string>
+	<string name="import_settings_done_toast">Réglages restaurés (%1$d lieux ajoutés).</string>
+	<string name="import_settings_failed_toast">Ce fichier n’est pas une sauvegarde d’AF Wind</string>
+
+	<!-- Icônes météo -->
+	<string name="ui_settings_category_icons">Icônes météo</string>
+	<string name="icon_style_title">Style des icônes</string>
+	<string name="icon_color_title">Couleur des icônes (styles d’une couleur)</string>
+
+	<!-- Ressenti et nuages -->
+	<string name="ui_settings_category_extra">Ressenti et nuages</string>
+	<string name="feels_like_title">Afficher la température ressentie</string>
+	<string name="feels_like_summary_on">Zone ombrée entre la température réelle et ressentie</string>
+	<string name="feels_like_summary_off">Masquée</string>
+	<string name="cloud_cover_title">Afficher les nuages</string>
+	<string name="cloud_cover_summary_on">Voile gris depuis le haut, plus bas quand c’est couvert</string>
+	<string name="cloud_cover_summary_off">Masqués</string>
+	<string name="cloud_color_title">Couleur du voile de nuages</string>
+
+	<!-- Phases de la lune -->
+	<string name="moon_phases_title">Afficher les phases de la lune</string>
+	<string name="moon_phases_summary_on">Sept lunes dans la ligne du haut, aujourd’hui au milieu</string>
+	<string name="moon_phases_summary_off">Masquées</string>
+
+	<!-- Kit graphisme : signature, accueil, réglages, À propos -->
+	<string name="signature">Rafales comprises.</string>
+	<string name="pied_version">AF Wind %1$s · GPL-3.0</string>
+	<string name="enregistrer">Enregistrer</string>
+
+	<string name="accueil_pas_de_widget">Pas encore de widget sur ton écran d’accueil</string>
+	<string name="accueil_pas_de_widget_texte">Ajoute-le, puis choisis un lieu : c’est tout.</string>
+	<string name="accueil_pas_de_widget_geste">Appuie longuement sur ton écran d’accueil, puis Widgets › AF Wind, et choisis un lieu.</string>
+	<string name="accueil_lire_le_widget">Lire le widget</string>
+	<string name="accueil_apercu_description">Exemple du widget AF Wind</string>
+	<string name="aide_temperatures">Températures</string>
+	<string name="aide_temperatures_texte">La courbe des 24 prochaines heures, rouge au-dessus de 0 °C, bleue en dessous. La zone ombrée descend jusqu’au ressenti.</string>
+	<string name="aide_pluie">Pluie</string>
+	<string name="aide_pluie_texte">Des barres bleues : plus elles sont hautes, plus il pleut. Hachurées : ce qu’il pourrait pleuvoir au plus. Le voile gris en haut, ce sont les nuages.</string>
+	<string name="aide_ligne_du_haut">Ligne du haut</string>
+	<string name="aide_ligne_du_haut_texte">Le vent et les rafales du moment (km/h), puis les phases de la lune, aujourd’hui au milieu.</string>
+	<string name="aide_vent">Vent et rafales</string>
+	<string name="aide_vent_texte">Un point par heure pour le vent, un pour la rafale. Ils changent de couleur au-dessus du seuil (40 km/h, sauf si tu le changes).</string>
+
+	<string name="categorie_lieu">Lieu</string>
+	<string name="categorie_ce_widget">Ce widget</string>
+	<string name="categorie_tous_les_widgets">Pour tous les widgets</string>
+
+	<string name="envoi_open_meteo">La position des lieux choisis, pour les prévisions Météo-France, et le nom tapé pour chercher un lieu.</string>
+	<string name="envoi_met">La position, pour le lever et le coucher du soleil (et les prévisions si tu choisis cette source).</string>
+	<string name="d_apres">D’après AF Weather Widget, de Gitsaibot</string>
+	<string name="credits_autres">Icônes météo : MET Norway. Icône de l’app : bharathp666. Code d’origine : AF Weather Widget, de Gitsaibot (CC0).</string>
+
+</resources>

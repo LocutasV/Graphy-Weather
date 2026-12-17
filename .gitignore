@@ -86,5 +86,7 @@ lint/tmp/
 ### Android Patch ###
 gen-external-apklibs
 output.json
-# AF Wind Widget: the app signing key is intentionally kept in the repository
-!signing/afwind-release.keystore
+# Signing key: never in the repository (it comes from the GitHub Secrets, see README)
+signing/
+*.keystore
+*.jks

@@ -5,6 +5,7 @@
 		android:layout_height="match_parent"
 		android:gravity="center_vertical|center_horizontal">
 
+	<!-- Version jour et version nuit : l'écran d'accueil affiche celle du thème du téléphone (layout-night). -->
 	<ImageView
 			android:id="@+id/widgetImagePortrait"
 			android:layout_width="match_parent"
@@ -29,6 +30,32 @@
 			android:scaleType="fitCenter"
 			android:adjustViewBounds="true"
 			android:visibility="visible"
+			android:contentDescription="@string/contentDescriptionLandscapeImage" />
+
+	<ImageView
+			android:id="@+id/widgetImagePortraitNight"
+			android:layout_width="match_parent"
+			android:layout_height="match_parent"
+			android:minWidth="@dimen/large_portrait_width_min"
+			android:minHeight="@dimen/tiny_portrait_height_min"
+			android:maxWidth="@dimen/large_portrait_width_max"
+			android:maxHeight="@dimen/tiny_portrait_height_max"
+			android:scaleType="fitCenter"
+			android:adjustViewBounds="true"
+			android:visibility="gone"
+			android:contentDescription="@string/contentDescriptionPortraitImage" />
+
+	<ImageView
+			android:id="@+id/widgetImageLandscapeNight"
+			android:layout_width="match_parent"
+			android:layout_height="match_parent"
+			android:minWidth="@dimen/large_landscape_width_min"
+			android:minHeight="@dimen/tiny_landscape_height_min"
+			android:maxWidth="@dimen/large_landscape_width_max"
+			android:maxHeight="@dimen/tiny_landscape_height_max"
+			android:scaleType="fitCenter"
+			android:adjustViewBounds="true"
+			android:visibility="gone"
 			android:contentDescription="@string/contentDescriptionLandscapeImage" />
 
 </LinearLayout>

@@ -7,11 +7,15 @@
     <PreferenceCategory
             android:title="@string/ui_settings_category_widget">
 
-        <net.gitsaibot.af.ColorPreference
-            android:key="@string/background_color_int"
-            android:title="@string/background_color_title"
-            android:defaultValue="@color/background"
-            android:persistent="true" />
+        <!-- Fond (kit graphisme) : couleur de carte du kit, qui suit le thème clair ou sombre du téléphone -->
+        <ListPreference
+            android:key="@string/background_style_string"
+            android:title="@string/kit_fond"
+            android:persistent="true"
+            app:useSimpleSummaryProvider="true"
+            android:entries="@array/fond_noms"
+            android:entryValues="@array/fond_valeurs"
+            android:defaultValue="semi" />
 
         <net.gitsaibot.af.ColorPreference
             android:key="@string/pattern_color_int"

@@ -4,7 +4,7 @@
     <string name="app_description">Weather widget showing detailed 24-hour forecasts with wind and gusts in a 4x1 format.</string>
 
     <string name="widget_name" translatable="false">AF Wind</string>
-    <string name="widget_loading">Loading AF...</string>
+    <string name="widget_loading">Loading AF Wind…</string>
 
     <string name="device_profile_guide_link" translatable="false">&lt;a href=\"https://github.com/Gitsaibot/AF-Weather-Widget/wiki/Device-Profiles/\"&gt;Device Profile Guide&lt;/a&gt;</string>
 
@@ -68,7 +68,7 @@
 	<string name="temperature_top" translatable="false">(%1$s%2$s)</string>
 	
 	<!-- Location selector -->
-	<string name="location_settings_title">Select Location</string>
+	<string name="location_settings_title">Choose a place</string>
 	<string name="location_settings_key" translatable="false">select_location</string>
 	
 	<string name="button_add_location">Add location</string>
@@ -93,9 +93,9 @@
  	<string name="widget_no_weather_data">No weather data found.</string>
  	<string name="widget_failed_to_draw">Failed to draw widget</string>
 
-	<string name="must_select_location">You must set a location</string>
+	<string name="must_select_location">Choose a place first</string>
 
-	<string name="title_configure">AF Weather: Configure widget</string>
+	<string name="title_configure">AF Wind widget</string>
 	<string name="button_add_widget_label">Add widget</string>
 	
 	<string name="location_selector_no_items_title">No locations added</string>
@@ -113,8 +113,8 @@
 	<string name="apply_changes">Apply Changes</string>
 	<string name="add_widget">Add Widget</string>
 	<!-- BEGIN UNIT SETTINGS -->
-	<string name="unit_settings_title">Measurement Units</string>
-	<string name="unit_settings_summary">Set measurement units and rain scaling</string>
+	<string name="unit_settings_title">Units</string>
+	<string name="unit_settings_summary">Temperature, rain and rain scale</string>
 
 	<string name="temperature_units_title">Temperature Unit</string>
 	<string name="temperature_units_celsius" translatable="false">Celsius</string>
@@ -131,8 +131,8 @@
 	<string name="precipitation_scaling_title_inches">Inches per cell</string>
 
 	<!-- BEGIN USER INTERFACE SETTINGS -->
-	<string name="ui_settings_title">UI Settings</string>
-	<string name="ui_settings_summary">Modify widget appearance</string>
+	<string name="ui_settings_title">Widget appearance</string>
+	<string name="ui_settings_summary">Background, colors, wind, icons</string>
 	
 	<string name="ui_settings_category_widget">Widget settings</string>
 	<string name="background_color_title">Background color</string>
@@ -174,8 +174,8 @@
 	<string name="below_freezing_color_title">Below freezing</string>
 
 	<!-- BEGIN SYSTEM SETTINGS -->
-	<string name="system_settings_title">Update Settings</string>
-	<string name="system_settings_summary">These settings are applied to all widgets</string>
+	<string name="system_settings_title">Update</string>
+	<string name="system_settings_summary">Data source, how often, Wi-Fi or mobile data</string>
 	
 	<string name="provider_title">Data source</string>
 	
@@ -191,8 +191,8 @@
 	<string name="update_rate_summary">Adjust how often weather data will be retrieved</string>
 	
 	<!-- BEGIN DEVICE PROFILES -->
-	<string name="device_profiles_title">Device Profiles</string>
-	<string name="device_profiles_summary">Set device specific widget dimensions</string>
+	<string name="device_profiles_title">Screen profiles</string>
+	<string name="device_profiles_summary">Exact widget size</string>
 	<string name="device_profiles_model">Model: </string>
 	<string name="device_profiles_orientation_mode">Orientation mode:</string>
 	<string name="device_profiles_activate_specific_dimensions">Activate device specific dimensions</string>
@@ -211,6 +211,7 @@
     <string name="border_rounding_string" translatable="false">border_rounding_string</string>
     
 	<string name="background_color_int" translatable="false">background_color_int</string>
+	<string name="background_style_string" translatable="false">background_style_string</string>
 	<string name="text_color_int" translatable="false">text_color_int</string>
 	<string name="pattern_color_int" translatable="false">pattern_color_int</string>
 	<string name="day_effect_bool" translatable="false">day_effect_bool</string>
@@ -308,7 +309,7 @@
 	<string name="import_settings_summary">Load settings and locations from a backup file</string>
 	<string name="export_settings_done_toast">Settings saved</string>
 	<string name="export_settings_failed_toast">Could not save the settings</string>
-	<string name="import_settings_done_toast">Settings restored (%1$d locations added). Tap Apply Changes to use them.</string>
+	<string name="import_settings_done_toast">Settings restored (%1$d places added).</string>
 	<string name="import_settings_failed_toast">This file is not an AF Wind settings backup</string>
 	<!-- Weather icons -->
 	<string name="icon_style_string" translatable="false">icon_style_string</string>
@@ -333,5 +334,40 @@
 	<string name="moon_phases_title">Show moon phases</string>
 	<string name="moon_phases_summary_on">Seven moons in the top line, today in the middle</string>
 	<string name="moon_phases_summary_off">Hidden</string>
+
+	<!-- Kit graphisme : nom, signature, accueil, réglages, À propos -->
+	<string name="nom_app" translatable="false">AF Wind</string>
+	<string name="nom_debut" translatable="false">AF </string>
+	<string name="nom_fin" translatable="false">Wind</string>
+	<string name="signature">Gusts included.</string>
+	<string name="pied_version">AF Wind %1$s · GPL-3.0</string>
+	<string name="langue_fr" translatable="false">Français</string>
+	<string name="langue_en" translatable="false">English</string>
+	<string name="enregistrer">Save</string>
+
+	<string name="accueil_pas_de_widget">No widget on your home screen yet</string>
+	<string name="accueil_pas_de_widget_texte">Add it, then choose a place: that\'s all.</string>
+	<string name="accueil_pas_de_widget_geste">Long-press your home screen, then Widgets › AF Wind, and choose a place.</string>
+	<string name="accueil_lire_le_widget">Reading the widget</string>
+	<string name="accueil_apercu_description">Example of the AF Wind widget</string>
+	<string name="aide_temperatures">Temperatures</string>
+	<string name="aide_temperatures_texte">The line shows the next 24 hours: red above 0 °C, blue below. The shaded area goes down to the feels-like temperature.</string>
+	<string name="aide_pluie">Rain</string>
+	<string name="aide_pluie_texte">Blue bars: the higher, the more rain. Hatched bars show the most it could rain. The grey veil at the top shows the clouds.</string>
+	<string name="aide_ligne_du_haut">Top line</string>
+	<string name="aide_ligne_du_haut_texte">Current wind and gusts (km/h), then the moon phases, today in the middle.</string>
+	<string name="aide_vent">Wind and gusts</string>
+	<string name="aide_vent_texte">One dot per hour for the wind, one for the gust. They change color above the threshold (40 km/h unless you change it).</string>
+
+	<string name="categorie_lieu">Place</string>
+	<string name="categorie_ce_widget">This widget</string>
+	<string name="categorie_tous_les_widgets">All widgets</string>
+
+	<string name="envoi_open_meteo_nom" translatable="false">Open-Meteo</string>
+	<string name="envoi_open_meteo">The position of the places you chose, for the Météo-France forecasts, and the name you type to search for a place.</string>
+	<string name="envoi_met_nom" translatable="false">MET Norway</string>
+	<string name="envoi_met">The position, for sunrise and sunset (and the forecasts if you choose this source).</string>
+	<string name="d_apres">Based on AF Weather Widget, by Gitsaibot</string>
+	<string name="credits_autres">Weather icons: MET Norway. App icon: bharathp666. Original code: AF Weather Widget by Gitsaibot (CC0).</string>
 
 </resources>
