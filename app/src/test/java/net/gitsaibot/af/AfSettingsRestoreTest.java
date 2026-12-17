@@ -15,6 +15,7 @@ import android.content.SharedPreferences;
 import android.database.Cursor;
 import android.net.Uri;
 import android.os.Looper;
+import android.os.NetworkOnMainThreadException;
 import android.view.View;
 import android.widget.TextView;
 
@@ -191,10 +192,38 @@ public class AfSettingsRestoreTest {
 						.findFragmentById(R.id.fragment_preference_activity);
 				assertNotNull(reglages);
 				reglages.importSettings(fichier);
-				shadowOf(Looper.getMainLooper()).idle();
+				attendreLeBandeau(ecran);
 				verification.verifier(ecran);
 			});
 		}
+	}
+
+	/** Le fichier est lu en arrière-plan : on laisse l'écran travailler jusqu'à l'arrivée du bandeau. */
+	private static void attendreLeBandeau(AfPreferenceActivity ecran) {
+		long fin = System.currentTimeMillis() + 10_000;
+		while (System.currentTimeMillis() < fin) {
+			shadowOf(Looper.getMainLooper()).idle();
+			if (ecran.findViewById(com.google.android.material.R.id.snackbar_text) != null) return;
+			try {
+				Thread.sleep(20);
+			} catch (InterruptedException e) {
+				throw new AssertionError(e);
+			}
+		}
+	}
+
+	/**
+	 * Un fichier rangé dans un nuage : le lire passe par le réseau, ce qu'Android refuse
+	 * pendant que l'app dessine l'écran (NetworkOnMainThreadException).
+	 */
+	private static InputStream fichierDansUnNuage(String contenu) {
+		return new ByteArrayInputStream(contenu.getBytes(StandardCharsets.UTF_8)) {
+			@Override
+			public synchronized int read(byte[] b, int off, int len) {
+				if (Looper.myLooper() == Looper.getMainLooper()) throw new NetworkOnMainThreadException();
+				return super.read(b, off, len);
+			}
+		};
 	}
 
 	private static String texteDuBandeau(AfPreferenceActivity ecran) {
@@ -235,6 +264,13 @@ public class AfSettingsRestoreTest {
 	@Test
 	public void ecranReussitMemeSiLaFermetureDuFichierEchoue() {
 		restaurerDansLEcran(AfSettingsBackupTest.failsWhenClosed(SAUVEGARDE), ecran ->
+				assertEquals(ecran.getString(R.string.import_settings_done_toast, 2), texteDuBandeau(ecran)));
+	}
+
+	/** Le défaut d'origine : la sauvegarde rangée dans un nuage n'était pas lue, sans que l'app dise pourquoi. */
+	@Test
+	public void ecranRestaureUnFichierRangeDansUnNuage() {
+		restaurerDansLEcran(fichierDansUnNuage(SAUVEGARDE), ecran ->
 				assertEquals(ecran.getString(R.string.import_settings_done_toast, 2), texteDuBandeau(ecran)));
 	}
 

@@ -287,6 +287,7 @@ public class AfPreferenceFragment extends PreferenceFragmentCompat implements
             mAttente.removeCallbacks(mAppliquerEnDirect);
             appliquer(false);
         }
+        mFichiers.shutdown();
         super.onDestroy();
     }
 
@@ -348,17 +349,40 @@ public class AfPreferenceFragment extends PreferenceFragmentCompat implements
         return null;
     }
 
+    /**
+     * Lecture et écriture des fichiers de sauvegarde, en arrière-plan : un fichier rangé dans un
+     * nuage passe par le réseau, et Android interdit le réseau pendant que l'app dessine l'écran.
+     */
+    private final java.util.concurrent.ExecutorService mFichiers =
+            java.util.concurrent.Executors.newSingleThreadExecutor();
+
     private void exportSettings(Uri uri) {
-        Context context = requireContext();
-        try (OutputStream out = context.getContentResolver().openOutputStream(uri, "wt")) {
-            if (out == null) throw new Exception("No output stream");
-            String json = AfSettingsBackup.buildBackup(context, getCurrentLocation());
-            out.write(json.getBytes(StandardCharsets.UTF_8));
-            net.gitsaibot.af.kit.Ecrans.bandeau(requireActivity(), getString(R.string.export_settings_done_toast));
+        final Context context = requireContext().getApplicationContext();
+        final String json;
+        try {
+            json = AfSettingsBackup.buildBackup(context, getCurrentLocation());
         } catch (Exception e) {
             Log.d(TAG, "exportSettings() failed: " + e);
             net.gitsaibot.af.kit.Ecrans.bandeau(requireActivity(), getString(R.string.export_settings_failed_toast));
+            return;
         }
+        mFichiers.execute(() -> {
+            boolean ecrit;
+            try (OutputStream out = context.getContentResolver().openOutputStream(uri, "wt")) {
+                if (out == null) throw new java.io.IOException("No output stream");
+                out.write(json.getBytes(StandardCharsets.UTF_8));
+                ecrit = true;
+            } catch (Exception e) {
+                Log.d(TAG, "exportSettings() failed: " + e);
+                ecrit = false;
+            }
+            final boolean reussi = ecrit;
+            mAttente.post(() -> {
+                if (!isAdded()) return;
+                net.gitsaibot.af.kit.Ecrans.bandeau(requireActivity(), getString(
+                        reussi ? R.string.export_settings_done_toast : R.string.export_settings_failed_toast));
+            });
+        });
     }
 
     /**
@@ -366,22 +390,37 @@ public class AfPreferenceFragment extends PreferenceFragmentCompat implements
      * et « Détail » montre l'étape et l'erreur, à copier.
      */
     void importSettings(Uri uri) {
-        Context context = requireContext();
-        AfSettingsBackup.RestoreResult result = null;
+        final Context context = requireContext().getApplicationContext();
+        mFichiers.execute(() -> {
+            // Le fichier est lu en entier, en arrière-plan. Une erreur à sa fermeture, une fois tout lu,
+            // ne doit pas faire passer une restauration réussie pour un échec.
+            String json = null;
+            Exception erreur = null;
+            try {
+                InputStream in = context.getContentResolver().openInputStream(uri);
+                if (in == null) throw new java.io.IOException("No input stream");
+                json = AfSettingsBackup.readAll(in);
+            } catch (Exception e) {
+                Log.d(TAG, "importSettings(): could not read the file: " + e);
+                erreur = e;
+            }
+            final String lu = json;
+            final Exception erreurDeLecture = erreur;
+            mAttente.post(() -> terminerRestauration(lu, erreurDeLecture));
+        });
+    }
 
-        // Le fichier est d'abord lu en entier. Une erreur à sa fermeture (fichier rangé dans un nuage
-        // ou un dossier synchronisé) ne doit pas faire passer une restauration réussie pour un échec.
-        String json = null;
-        try {
-            InputStream in = context.getContentResolver().openInputStream(uri);
-            if (in == null) throw new java.io.IOException("No input stream");
-            json = AfSettingsBackup.readAll(in);
-        } catch (Exception e) {
-            Log.d(TAG, "importSettings(): could not read the file: " + e);
+    /** Suite de la restauration, de retour sur l'écran, une fois le fichier lu ([json]) ou non. */
+    private void terminerRestauration(String json, Exception erreurDeLecture) {
+        if (!isAdded()) return;
+        Context context = requireContext();
+        AfSettingsBackup.RestoreResult result;
+        if (json != null) {
+            result = AfSettingsBackup.restoreBackup(context, json);
+        } else {
             result = new AfSettingsBackup.RestoreResult();
-            result.fail(AfSettingsBackup.Step.READ_FILE, 0, e);
+            result.fail(AfSettingsBackup.Step.READ_FILE, 0, erreurDeLecture);
         }
-        if (json != null) result = AfSettingsBackup.restoreBackup(context, json);
 
         try {
             if (result.selectedLocation != null && mAfWidgetInfo != null) {

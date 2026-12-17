@@ -237,7 +237,9 @@ public final class AfSettingsBackup {
 		for (int i = 0; stack != null && i < stack.length && lines < MAX_STACK_LINES; i++) {
 			boolean ownCode = stack[i].getClassName().startsWith("net.gitsaibot.af");
 			if (i < 3 || ownCode) {
-				text.append("\n\u2192 ").append(stack[i]);
+				// Class, method and line only: in the APK the file name is replaced by a long code
+				text.append("\n\u2192 ").append(stack[i].getClassName()).append('.')
+						.append(stack[i].getMethodName()).append(':').append(stack[i].getLineNumber());
 				lines++;
 			}
 		}
