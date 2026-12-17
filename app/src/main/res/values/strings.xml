@@ -387,6 +387,12 @@
 	<string name="accueil_pas_de_widget">No widget on your home screen yet</string>
 	<string name="accueil_pas_de_widget_texte">Add it, then choose a place: that\'s all.</string>
 	<string name="accueil_pas_de_widget_geste">Long-press your home screen, then Widgets › AF Wind, and choose a place.</string>
+	<string name="accueil_mes_widgets">My widgets</string>
+	<string name="accueil_widget_n">Widget %1$d · %2$s background</string>
+	<string name="accueil_sans_lieu">No place yet</string>
+	<string name="accueil_touche_un_widget">Tap a widget to change its settings.</string>
+	<string name="accueil_en_poser_un_autre">To add another one: long-press an empty space on your home screen, then Widgets › AF Wind.</string>
+	<string name="accueil_reglages_ou">Its settings open as soon as you add it. You will find them here again, or by tapping the widget.</string>
 	<string name="accueil_lire_le_widget">Reading the widget</string>
 	<string name="accueil_apercu_description">Example of the AF Wind widget</string>
 	<string name="aide_temperatures">Temperatures</string>

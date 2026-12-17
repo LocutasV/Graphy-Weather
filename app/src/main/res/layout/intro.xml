@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Accueil (maquette docs/maquettes/af-03-accueil) : icône et nom à gauche, ⚙ à droite,
-     l'encadré « Ajouter le widget » s'il n'y en a pas encore, puis l'aide pour lire le widget. -->
+<!-- Accueil (maquettes docs/maquettes/af-07-accueil-*) : icône et nom à gauche, ⚙ à droite,
+     « Mes widgets » (ou l'encadré « Ajouter le widget » s'il n'y en a pas encore), puis l'aide pour lire le widget. -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:id="@+id/racine"
@@ -62,9 +62,22 @@
             android:paddingHorizontal="16dp"
             android:paddingBottom="24dp">
 
+            <!-- Mes widgets (comme The Fridge Door) : toucher un widget ouvre ses réglages -->
+            <TextView
+                style="@style/KitTitreSection"
+                android:layout_marginTop="4dp"
+                android:text="@string/accueil_mes_widgets" />
+
+            <LinearLayout
+                android:id="@+id/liste_widgets"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical" />
+
             <!-- Encadré : pas encore de widget -->
             <com.google.android.material.card.MaterialCardView
                 android:id="@+id/encadre_widget"
+                android:layout_marginBottom="4dp"
                 style="@style/KitCarte"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -101,6 +114,13 @@
                         android:text="@string/kit_ajouter_widget" />
                 </LinearLayout>
             </com.google.android.material.card.MaterialCardView>
+
+            <TextView
+                android:id="@+id/aide_widgets"
+                style="@style/KitAide"
+                android:layout_marginHorizontal="2dp"
+                android:layout_marginTop="4dp"
+                android:textAppearance="@style/TextAppearance.Material3.BodyMedium" />
 
             <!-- Lire le widget -->
             <TextView
