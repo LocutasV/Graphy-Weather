@@ -1,6 +1,8 @@
 package net.gitsaibot.af.kit;
 
 import android.os.Bundle;
+import android.view.View;
+import android.widget.LinearLayout;
 
 import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
@@ -20,6 +22,23 @@ public abstract class KitActivity extends AppCompatActivity {
     /** Les écrans du kit s'affichent bord à bord et gèrent eux-mêmes les marges des barres du téléphone. */
     protected boolean bordABord() {
         return true;
+    }
+
+    /**
+     * Affiche une mise en page sous l'en-tête du kit (flèche de retour et titre),
+     * en laissant la place des barres du téléphone et du clavier.
+     */
+    protected void setContentViewAvecBarre(int layout, CharSequence titre) {
+        LinearLayout racine = new LinearLayout(this);
+        racine.setId(net.gitsaibot.af.R.id.racine);
+        racine.setOrientation(LinearLayout.VERTICAL);
+        racine.setBackgroundColor(getColor(io.github.auborddulit.kit.base.R.color.kit_fond));
+        getLayoutInflater().inflate(net.gitsaibot.af.R.layout.barre_secondaire, racine, true);
+        View contenu = getLayoutInflater().inflate(layout, racine, false);
+        racine.addView(contenu, new LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, 0, 1f));
+        setContentView(racine);
+        Ecrans.barreSecondaire(this, titre);
+        Ecrans.margesSysteme(contenu, false);
     }
 
     @Override

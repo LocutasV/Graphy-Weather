@@ -31,6 +31,7 @@
 	<!-- Lieux -->
 	<string name="location_settings_title">Choisir un lieu</string>
 	<string name="button_add_location">Ajouter un lieu</string>
+	<string name="location_list_row_display_title">Nom affiché :</string>
 	<string name="location_list_row_latitude">Latitude :</string>
 	<string name="location_list_row_longitude">Longitude :</string>
 	<string name="location_list_context_title">Lieu : %s</string>
@@ -136,7 +137,13 @@
 	<string name="device_profiles_title">Profils d’écran</string>
 	<string name="device_profiles_summary">Taille exacte du widget</string>
 	<string name="device_profiles_model">Modèle : </string>
-	<string name="device_profiles_orientation_mode">Orientation :</string>
+	<string name="device_profiles_orientation_mode">Orientation</string>
+	<string name="device_profiles_guide">Guide des profils d’écran (en anglais)</string>
+	<string name="device_profiles_portrait_dimensions">Taille en portrait (pixels)</string>
+	<string name="device_profiles_landscape_dimensions">Taille en paysage (pixels)</string>
+	<string name="device_profiles_width">Largeur</string>
+	<string name="device_profiles_height">Hauteur</string>
+	<string name="device_profiles_revert">Revenir à la taille d’origine</string>
 	<string name="device_profiles_activate_specific_dimensions">Utiliser une taille propre à ce téléphone</string>
 	<string name="device_profiles_calibrate_button">Calibrer</string>
 

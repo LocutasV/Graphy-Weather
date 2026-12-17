@@ -1,7 +1,6 @@
 package net.gitsaibot.af;
 
 import java.util.Locale;
-import java.util.Objects;
 
 import net.gitsaibot.af.util.AfWidgetInfo;
 
@@ -11,6 +10,7 @@ import android.graphics.PorterDuffColorFilter;
 import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
+import android.text.TextUtils;
 import android.text.method.LinkMovementMethod;
 import android.util.Log;
 import android.view.KeyEvent;
@@ -41,10 +41,6 @@ public class AfDeviceProfileActivity extends net.gitsaibot.af.kit.KitActivity
 				   OnKeyListener
 {
 
-	@Override
-	protected boolean bordABord() {
-		return false; // écran repris de l'app d'origine : il garde sa mise en page
-	}
 
 	private static final String TAG = "AfDeviceProfileActivity";
 	
@@ -114,8 +110,7 @@ public class AfDeviceProfileActivity extends net.gitsaibot.af.kit.KitActivity
 		
 		mAfSettings = AfSettings.build(this, mAfWidgetInfo);
 		
-		setContentView(R.layout.activity_device_profiles);
-		Objects.requireNonNull(getSupportActionBar()).show();
+		setContentViewAvecBarre(R.layout.activity_device_profiles, getString(R.string.device_profiles_title));
 		setupUIElements();
 		initialize();
 		updateUIState();
@@ -125,7 +120,8 @@ public class AfDeviceProfileActivity extends net.gitsaibot.af.kit.KitActivity
 	{
 		TextView tv = findViewById(R.id.af_device_profile_guide);
 		tv.setMovementMethod(LinkMovementMethod.getInstance());
-		tv.setText(HtmlCompat.fromHtml(getString(R.string.device_profile_guide_link), HtmlCompat.FROM_HTML_MODE_LEGACY));
+		tv.setText(HtmlCompat.fromHtml("<a href=\"" + getString(R.string.device_profile_guide_url) + "\">"
+				+ TextUtils.htmlEncode(getString(R.string.device_profiles_guide)) + "</a>", HtmlCompat.FROM_HTML_MODE_LEGACY));
 		
 		mInvalidEditTextColor = ContextCompat.getColor(this, R.color.invalid_dimension_color);
 		
