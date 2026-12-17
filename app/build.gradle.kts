@@ -79,6 +79,8 @@ android {
     testOptions {
         // Android classes (Log, Uri...) return default values in plain JVM unit tests
         unitTests.isReturnDefaultValues = true
+        // Robolectric (Android simulé) a besoin des ressources de l'app : textes, thèmes, mises en page
+        unitTests.isIncludeAndroidResources = true
     }
 
     compileOptions {
@@ -104,4 +106,7 @@ dependencies {
     testImplementation("junit:junit:4.13.2")
     // Real org.json for unit tests (the Android one is only a stub on the JVM)
     testImplementation("org.json:json:20240303")
+    // Android simulé sur l'ordinateur : teste la base de données, les réglages et les écrans sans téléphone
+    testImplementation("org.robolectric:robolectric:4.18.1")
+    testImplementation("androidx.test:core:1.7.0")
 }

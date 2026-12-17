@@ -165,6 +165,37 @@
 	<string name="export_settings_failed_toast">La sauvegarde n’a pas pu être écrite</string>
 	<string name="import_settings_done_toast">Réglages restaurés (%1$d lieux ajoutés).</string>
 	<string name="import_settings_failed_toast">Ce fichier n’est pas une sauvegarde d’AF Wind</string>
+	<!-- Restauration : ce qui a marché, ce qui a bloqué, et le détail à copier -->
+	<string name="restauration_incomplete">Restauration incomplète</string>
+	<string name="restauration_impossible">Restauration impossible</string>
+	<plurals name="restauration_lieux_bloques">
+		<item quantity="one">Restauration incomplète. %d lieu n’a pas pu être ajouté.</item>
+		<item quantity="other">Restauration incomplète. %d lieux n’ont pas pu être ajoutés.</item>
+	</plurals>
+	<string name="restauration_incomplete_bandeau">Restauration incomplète. Touche « Détail » pour voir ce qui a bloqué.</string>
+	<string name="restauration_fichier_illisible">Ce fichier n’a pas pu être lu. Choisis-le de nouveau.</string>
+	<string name="detail">Détail</string>
+	<string name="copier">Copier</string>
+	<string name="fermer">Fermer</string>
+	<plurals name="nb_reglages">
+		<item quantity="one">%d réglage</item>
+		<item quantity="other">%d réglages</item>
+	</plurals>
+	<plurals name="nb_lieux">
+		<item quantity="one">%d lieu</item>
+		<item quantity="other">%d lieux</item>
+	</plurals>
+	<string name="restauration_restaure"><![CDATA[<b>Restauré :</b> %1$s et %2$s.]]></string>
+	<string name="restauration_bloque"><![CDATA[<b>Bloqué :</b> %1$s.]]></string>
+	<string name="restauration_explication">Copie ce détail pour le transmettre. Il ne contient ni le nom ni la position de tes lieux.</string>
+	<string name="restauration_detail_etape">Étape : %1$s</string>
+	<string name="restauration_detail_erreur">Erreur : %1$s</string>
+	<string name="etape_lecture">lecture du fichier</string>
+	<string name="etape_format">vérification du fichier</string>
+	<string name="etape_reglages">écriture des réglages</string>
+	<string name="etape_lieu">ajout du lieu n° %1$d</string>
+	<string name="etape_lieu_choisi">choix du lieu du widget</string>
+	<string name="etape_affichage">affichage du résultat</string>
 
 	<!-- Icônes météo -->
 	<string name="ui_settings_category_icons">Icônes météo</string>

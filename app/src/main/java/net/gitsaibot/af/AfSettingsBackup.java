@@ -18,8 +18,11 @@ import org.json.JSONArray;
 import org.json.JSONException;
 import org.json.JSONObject;
 
+import java.io.IOException;
+import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.Iterator;
+import java.util.List;
 import java.util.Map;
 
 /**
@@ -44,10 +47,44 @@ public final class AfSettingsBackup {
 
 	private AfSettingsBackup() { }
 
+	/** Steps of a restore, to tell which one failed. */
+	public enum Step { READ_FILE, CHECK_FORMAT, SETTINGS, LOCATION, SELECTED_LOCATION, SHOW_RESULT }
+
+	/**
+	 * What a restore did. A restore keeps everything that works: when a step fails, the others
+	 * still run, and the first failure is remembered here so the screen can show it.
+	 */
 	public static class RestoreResult {
 		public int numSettings;
 		public int numLocationsAdded;
+		public int numLocationsFailed;
 		public AfLocationInfo selectedLocation;
+
+		/** First step that failed, or null when everything was restored. */
+		public Step failedStep;
+		/** For Step.LOCATION: position of the place in the file, starting at 1. */
+		public int failedIndex;
+		public Throwable failure;
+
+		/** Names of the places in the file: hidden in the error details. */
+		final List<String> privateTexts = new ArrayList<>();
+
+		public boolean isComplete() {
+			return failure == null;
+		}
+
+		/** Remembers the first failure only: it is the one that explains the others. */
+		public void fail(Step step, int index, Throwable e) {
+			if (failure != null) return;
+			failedStep = step;
+			failedIndex = index;
+			failure = e;
+		}
+
+		/** Error type, message and where it happened, without the names or positions of the places. */
+		public String describeFailure() {
+			return AfSettingsBackup.describeFailure(failure, privateTexts);
+		}
 	}
 
 	/* ---------- Pure part (unit tested) ---------- */
@@ -118,6 +155,70 @@ public final class AfSettingsBackup {
 		return root;
 	}
 
+	static final String HIDDEN = "\u2022\u2022\u2022";
+	static final int MAX_MESSAGE_LENGTH = 300;
+	static final int MAX_STACK_LINES = 8;
+
+	/** Names of the places of a backup (hidden in error details; positions are hidden by their shape). */
+	static void collectPrivateTexts(JSONObject root, List<String> texts) {
+		JSONArray locations = root.optJSONArray("locations");
+		for (int i = 0; locations != null && i < locations.length(); i++) {
+			JSONObject location = locations.optJSONObject(i);
+			if (location == null) continue;
+			addPrivateText(texts, location.optString("title", ""));
+			addPrivateText(texts, location.optString("title_detailed", ""));
+		}
+		JSONObject selected = root.optJSONObject("selected_location");
+		if (selected != null) addPrivateText(texts, selected.optString("title", ""));
+	}
+
+	private static void addPrivateText(List<String> texts, String text) {
+		if (text != null && text.trim().length() >= 3 && !texts.contains(text)) texts.add(text);
+	}
+
+	/** Hides the names of the places and anything that looks like a position (47.1234). */
+	static String scrub(String message, List<String> privateTexts) {
+		if (message == null) return "";
+		List<String> longestFirst = new ArrayList<>(privateTexts);
+		longestFirst.sort((a, b) -> b.length() - a.length());
+		for (String text : longestFirst) {
+			message = message.replace(text, HIDDEN);
+		}
+		message = message.replaceAll("-?\\d+[.,]\\d{3,}", HIDDEN);
+		if (message.length() > MAX_MESSAGE_LENGTH) {
+			message = message.substring(0, MAX_MESSAGE_LENGTH) + "\u2026";
+		}
+		return message;
+	}
+
+	/**
+	 * Error type and message (with its causes), then where it happened: the first lines of the
+	 * deepest cause, and the lines of this app below them.
+	 */
+	static String describeFailure(Throwable failure, List<String> privateTexts) {
+		if (failure == null) return "";
+		StringBuilder text = new StringBuilder();
+		Throwable deepest = failure;
+		int depth = 0;
+		for (Throwable t = failure; t != null && depth < 3; t = t.getCause(), depth++) {
+			if (depth > 0) text.append("\nCause: ");
+			text.append(t.getClass().getSimpleName());
+			String message = scrub(t.getMessage(), privateTexts);
+			if (!message.isEmpty()) text.append("\n").append(message);
+			deepest = t;
+		}
+		StackTraceElement[] stack = deepest.getStackTrace();
+		int lines = 0;
+		for (int i = 0; stack != null && i < stack.length && lines < MAX_STACK_LINES; i++) {
+			boolean ownCode = stack[i].getClassName().startsWith("net.gitsaibot.af");
+			if (i < 3 || ownCode) {
+				text.append("\n\u2192 ").append(stack[i]);
+				lines++;
+			}
+		}
+		return text.toString();
+	}
+
 	/* ---------- Android part ---------- */
 
 	public static String buildBackup(Context context, AfLocationInfo currentLocation) throws JSONException {
@@ -159,12 +260,61 @@ public final class AfSettingsBackup {
 		return root.toString(2);
 	}
 
-	public static RestoreResult restoreBackup(Context context, String json) throws Exception {
-		JSONObject root = checkFormat(json);
+	/**
+	 * Restores a backup. Never throws: every step runs on its own, what works is kept, and the
+	 * first step that failed is described in the result.
+	 */
+	public static RestoreResult restoreBackup(Context context, String json) {
 		RestoreResult result = new RestoreResult();
 
+		JSONObject root;
+		try {
+			root = checkFormat(json);
+		} catch (Exception e) {
+			result.fail(Step.CHECK_FORMAT, 0, e);
+			return result;
+		}
+		collectPrivateTexts(root, result.privateTexts);
+
 		// Settings: written to the editing state, applied with "Apply changes"
-		Map<String, Object> settings = settingsFromJson(root.optJSONObject("settings"));
+		try {
+			result.numSettings = restoreSettings(context, root.optJSONObject("settings"));
+		} catch (Exception e) {
+			result.fail(Step.SETTINGS, 0, e);
+		}
+
+		// Locations: add the ones that are missing, one by one
+		ContentResolver resolver = context.getContentResolver();
+		JSONArray locations = root.optJSONArray("locations");
+		for (int i = 0; locations != null && i < locations.length(); i++) {
+			try {
+				if (restoreLocation(resolver, locations.optJSONObject(i))) {
+					result.numLocationsAdded++;
+				}
+			} catch (Exception e) {
+				result.numLocationsFailed++;
+				result.fail(Step.LOCATION, i + 1, e);
+			}
+		}
+
+		// Location shown by the widget when the backup was made
+		try {
+			JSONObject selected = root.optJSONObject("selected_location");
+			if (selected != null && selected.has("latitude") && selected.has("longitude")) {
+				Uri locationUri = findLocation(resolver, selected.getDouble("latitude"), selected.getDouble("longitude"));
+				if (locationUri != null) {
+					result.selectedLocation = AfLocationInfo.build(context, locationUri);
+				}
+			}
+		} catch (Exception e) {
+			result.fail(Step.SELECTED_LOCATION, 0, e);
+		}
+
+		return result;
+	}
+
+	private static int restoreSettings(Context context, JSONObject json) throws IOException {
+		Map<String, Object> settings = settingsFromJson(json);
 		SharedPreferences.Editor editor = PreferenceManager.getDefaultSharedPreferences(context).edit();
 		for (Map.Entry<String, Object> entry : settings.entrySet()) {
 			Object value = entry.getValue();
@@ -173,46 +323,33 @@ public final class AfSettingsBackup {
 			else if (value instanceof Long) editor.putLong(entry.getKey(), (Long) value);
 			else if (value instanceof String) editor.putString(entry.getKey(), (String) value);
 		}
-		editor.commit();
-		result.numSettings = settings.size();
-
-		// Locations: add the ones that are missing
-		ContentResolver resolver = context.getContentResolver();
-		JSONArray locations = root.optJSONArray("locations");
-		if (locations != null) {
-			for (int i = 0; i < locations.length(); i++) {
-				JSONObject location = locations.optJSONObject(i);
-				if (location == null || !location.has("latitude") || !location.has("longitude")) continue;
-
-				double latitude = location.getDouble("latitude");
-				double longitude = location.getDouble("longitude");
-				if (findLocation(resolver, latitude, longitude) != null) continue;
-
-				ContentValues values = new ContentValues();
-				values.put(AfLocationsColumns.TITLE, location.optString("title", ""));
-				values.put(AfLocationsColumns.TITLE_DETAILED, location.optString("title_detailed", ""));
-				values.put(AfLocationsColumns.LATITUDE, latitude);
-				values.put(AfLocationsColumns.LONGITUDE, longitude);
-				String timeZone = location.optString("time_zone", "");
-				if (!timeZone.isEmpty() && !timeZone.equals("null")) {
-					values.put(AfLocationsColumns.TIME_ZONE, timeZone);
-				}
-				if (resolver.insert(AfLocations.CONTENT_URI, values) != null) {
-					result.numLocationsAdded++;
-				}
-			}
+		if (!editor.commit()) {
+			throw new IOException("The settings could not be written to the phone");
 		}
+		return settings.size();
+	}
 
-		// Location shown by the widget when the backup was made
-		JSONObject selected = root.optJSONObject("selected_location");
-		if (selected != null && selected.has("latitude") && selected.has("longitude")) {
-			Uri locationUri = findLocation(resolver, selected.getDouble("latitude"), selected.getDouble("longitude"));
-			if (locationUri != null) {
-				result.selectedLocation = AfLocationInfo.build(context, locationUri);
-			}
+	/** Adds a place of the backup; returns false when there is nothing to add (already there, or no position). */
+	private static boolean restoreLocation(ContentResolver resolver, JSONObject location) throws JSONException {
+		if (location == null || !location.has("latitude") || !location.has("longitude")) return false;
+
+		double latitude = location.getDouble("latitude");
+		double longitude = location.getDouble("longitude");
+		if (findLocation(resolver, latitude, longitude) != null) return false;
+
+		ContentValues values = new ContentValues();
+		values.put(AfLocationsColumns.TITLE, location.optString("title", ""));
+		values.put(AfLocationsColumns.TITLE_DETAILED, location.optString("title_detailed", ""));
+		values.put(AfLocationsColumns.LATITUDE, latitude);
+		values.put(AfLocationsColumns.LONGITUDE, longitude);
+		String timeZone = location.optString("time_zone", "");
+		if (!timeZone.isEmpty() && !timeZone.equals("null")) {
+			values.put(AfLocationsColumns.TIME_ZONE, timeZone);
 		}
-
-		return result;
+		if (resolver.insert(AfLocations.CONTENT_URI, values) == null) {
+			throw new IllegalStateException("The place was not added to the database");
+		}
+		return true;
 	}
 
 	private static Uri findLocation(ContentResolver resolver, double latitude, double longitude) {
