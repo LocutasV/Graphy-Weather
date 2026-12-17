@@ -542,7 +542,7 @@ public class AfUtils {
 			e.printStackTrace();
 		}
 		
-		userAgent.append(" (https://github.com/auborddulit/AF-Wind-Widget; " + BuildConfig.USER_AGENT + ")");
+		userAgent.append(" (https://github.com/auborddulit/gust-busters; " + BuildConfig.USER_AGENT + ")");
 
 		return userAgent.toString();
 	}

@@ -9,7 +9,7 @@ import net.gitsaibot.af.kit.KitActivity;
 
 /** À propos, au modèle commun du kit graphisme : version, ce que l'appli envoie, licence, code, auteur, bibliothèques. */
 public class AProposActivity extends KitActivity {
-    private static final String DEPOT = "https://github.com/auborddulit/AF-Wind-Widget";
+    private static final String DEPOT = "https://github.com/auborddulit/gust-busters";
     private static final String LICENCE = "https://www.gnu.org/licenses/gpl-3.0.html";
 
     /** Bibliothèques, polices, icônes et données utilisées par l'app, avec leur licence. */
