@@ -28,9 +28,11 @@ jobs:
       - name: Restore Gradle cache
         uses: actions/cache@v4
         with:
+          # ~/.m2 : l'Android simulé des tests (Robolectric), très gros, à ne pas retélécharger à chaque fois
           path: |
             ~/.gradle/caches
             ~/.gradle/wrapper
+            ~/.m2/repository
           key: ${{ runner.os }}-gradle-${{ hashFiles('**/*.gradle*') }}
           restore-keys: |
             ${{ runner.os }}-gradle-

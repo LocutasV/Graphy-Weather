@@ -287,6 +287,7 @@ public class AfPreferenceFragment extends PreferenceFragmentCompat implements
             mAttente.removeCallbacks(mAppliquerEnDirect);
             appliquer(false);
         }
+        mFichiers.shutdown();
         super.onDestroy();
     }
 
@@ -348,37 +349,172 @@ public class AfPreferenceFragment extends PreferenceFragmentCompat implements
         return null;
     }
 
+    /**
+     * Lecture et écriture des fichiers de sauvegarde, en arrière-plan : un fichier rangé dans un
+     * nuage passe par le réseau, et Android interdit le réseau pendant que l'app dessine l'écran.
+     */
+    private final java.util.concurrent.ExecutorService mFichiers =
+            java.util.concurrent.Executors.newSingleThreadExecutor();
+
     private void exportSettings(Uri uri) {
-        Context context = requireContext();
-        try (OutputStream out = context.getContentResolver().openOutputStream(uri, "wt")) {
-            if (out == null) throw new Exception("No output stream");
-            String json = AfSettingsBackup.buildBackup(context, getCurrentLocation());
-            out.write(json.getBytes(StandardCharsets.UTF_8));
-            net.gitsaibot.af.kit.Ecrans.bandeau(requireActivity(), getString(R.string.export_settings_done_toast));
+        final Context context = requireContext().getApplicationContext();
+        final String json;
+        try {
+            json = AfSettingsBackup.buildBackup(context, getCurrentLocation());
         } catch (Exception e) {
             Log.d(TAG, "exportSettings() failed: " + e);
             net.gitsaibot.af.kit.Ecrans.bandeau(requireActivity(), getString(R.string.export_settings_failed_toast));
+            return;
         }
+        mFichiers.execute(() -> {
+            boolean ecrit;
+            try (OutputStream out = context.getContentResolver().openOutputStream(uri, "wt")) {
+                if (out == null) throw new java.io.IOException("No output stream");
+                out.write(json.getBytes(StandardCharsets.UTF_8));
+                ecrit = true;
+            } catch (Exception e) {
+                Log.d(TAG, "exportSettings() failed: " + e);
+                ecrit = false;
+            }
+            final boolean reussi = ecrit;
+            mAttente.post(() -> {
+                if (!isAdded()) return;
+                net.gitsaibot.af.kit.Ecrans.bandeau(requireActivity(), getString(
+                        reussi ? R.string.export_settings_done_toast : R.string.export_settings_failed_toast));
+            });
+        });
     }
 
-    private void importSettings(Uri uri) {
-        Context context = requireContext();
-        try (InputStream in = context.getContentResolver().openInputStream(uri)) {
-            String json = AfUtils.convertStreamToString(in);
-            AfSettingsBackup.RestoreResult result = AfSettingsBackup.restoreBackup(context, json);
+    /**
+     * Restaure une sauvegarde. Ce qui passe est gardé ; si quelque chose bloque, le bandeau le dit
+     * et « Détail » montre l'étape et l'erreur, à copier.
+     */
+    void importSettings(Uri uri) {
+        final Context context = requireContext().getApplicationContext();
+        mFichiers.execute(() -> {
+            // Le fichier est lu en entier, en arrière-plan. Une erreur à sa fermeture, une fois tout lu,
+            // ne doit pas faire passer une restauration réussie pour un échec.
+            String json = null;
+            Exception erreur = null;
+            try {
+                InputStream in = context.getContentResolver().openInputStream(uri);
+                if (in == null) throw new java.io.IOException("No input stream");
+                json = AfSettingsBackup.readAll(in);
+            } catch (Exception e) {
+                Log.d(TAG, "importSettings(): could not read the file: " + e);
+                erreur = e;
+            }
+            final String lu = json;
+            final Exception erreurDeLecture = erreur;
+            mAttente.post(() -> terminerRestauration(lu, erreurDeLecture));
+        });
+    }
 
+    /** Suite de la restauration, de retour sur l'écran, une fois le fichier lu ([json]) ou non. */
+    private void terminerRestauration(String json, Exception erreurDeLecture) {
+        if (!isAdded()) return;
+        Context context = requireContext();
+        AfSettingsBackup.RestoreResult result;
+        if (json != null) {
+            result = AfSettingsBackup.restoreBackup(context, json);
+        } else {
+            result = new AfSettingsBackup.RestoreResult();
+            result.fail(AfSettingsBackup.Step.READ_FILE, 0, erreurDeLecture);
+        }
+
+        try {
             if (result.selectedLocation != null && mAfWidgetInfo != null) {
                 mAfWidgetInfo.setViewInfo(result.selectedLocation, AfProvider.AfViews.TYPE_DETAILED);
                 mLocationPref.setSummary(result.selectedLocation.getTitle());
             }
+        } catch (Exception e) {
+            result.fail(AfSettingsBackup.Step.SHOW_RESULT, 0, e);
+        }
 
+        if (result.isComplete()) {
             net.gitsaibot.af.kit.Ecrans.bandeau(requireActivity(),
                     getString(R.string.import_settings_done_toast, result.numLocationsAdded));
-            programmerApplication();
-        } catch (Exception e) {
-            Log.d(TAG, "importSettings() failed: " + e);
-            net.gitsaibot.af.kit.Ecrans.bandeau(requireActivity(), getString(R.string.import_settings_failed_toast));
+        } else {
+            Log.d(TAG, "importSettings() failed at " + result.failedStep + ": " + result.failure);
+            final AfSettingsBackup.RestoreResult bilan = result;
+            net.gitsaibot.af.kit.Ecrans.bandeau(requireActivity(), texteDuBandeau(bilan),
+                    getString(R.string.detail), () -> montrerDetail(bilan));
         }
+
+        // Ce qui a été restauré est appliqué au widget, même si la restauration est incomplète
+        if (result.numSettings > 0 || result.selectedLocation != null) programmerApplication();
+    }
+
+    /** La restauration n'a rien pu lire du fichier : rien n'a changé dans l'app. */
+    private static boolean rienRestaure(AfSettingsBackup.RestoreResult bilan) {
+        return bilan.failedStep == AfSettingsBackup.Step.READ_FILE
+                || bilan.failedStep == AfSettingsBackup.Step.CHECK_FORMAT;
+    }
+
+    private String texteDuBandeau(AfSettingsBackup.RestoreResult bilan) {
+        if (bilan.failedStep == AfSettingsBackup.Step.READ_FILE) {
+            return getString(R.string.restauration_fichier_illisible);
+        } else if (bilan.failedStep == AfSettingsBackup.Step.CHECK_FORMAT) {
+            return getString(R.string.import_settings_failed_toast);
+        } else if (bilan.numLocationsFailed > 0) {
+            return getResources().getQuantityString(R.plurals.restauration_lieux_bloques,
+                    bilan.numLocationsFailed, bilan.numLocationsFailed);
+        }
+        return getString(R.string.restauration_incomplete_bandeau);
+    }
+
+    private String nomDeLEtape(AfSettingsBackup.RestoreResult bilan) {
+        switch (bilan.failedStep) {
+            case READ_FILE: return getString(R.string.etape_lecture);
+            case CHECK_FORMAT: return getString(R.string.etape_format);
+            case SETTINGS: return getString(R.string.etape_reglages);
+            case LOCATION: return getString(R.string.etape_lieu, bilan.failedIndex);
+            case SELECTED_LOCATION: return getString(R.string.etape_lieu_choisi);
+            default: return getString(R.string.etape_affichage);
+        }
+    }
+
+    /** Le détail technique à copier : version, étape, erreur. Sans nom ni position de lieu. */
+    String detailTechnique(AfSettingsBackup.RestoreResult bilan) {
+        return getString(R.string.restauration_detail_entete, getString(R.string.nom_app),
+                        net.gitsaibot.af.kit.Ecrans.versionInstallee(requireContext()), android.os.Build.VERSION.RELEASE)
+                + "\n" + getString(R.string.restauration_detail_etape, nomDeLEtape(bilan))
+                + "\n" + getString(R.string.restauration_detail_erreur, bilan.describeFailure());
+    }
+
+    /** Fenêtre « Détail » : ce qui est restauré, ce qui a bloqué, et le détail technique à copier. */
+    private void montrerDetail(AfSettingsBackup.RestoreResult bilan) {
+        if (!isAdded()) return;
+        View contenu = getLayoutInflater().inflate(R.layout.dialogue_detail_restauration, null);
+
+        android.content.res.Resources r = getResources();
+        String bloque = bilan.numLocationsFailed > 0
+                ? r.getQuantityString(R.plurals.nb_lieux, bilan.numLocationsFailed, bilan.numLocationsFailed)
+                : nomDeLEtape(bilan);
+        String resume = getString(R.string.restauration_bloque, bloque);
+        if (!rienRestaure(bilan)) {
+            resume = getString(R.string.restauration_restaure,
+                    r.getQuantityString(R.plurals.nb_reglages, bilan.numSettings, bilan.numSettings),
+                    r.getQuantityString(R.plurals.nb_lieux, bilan.numLocationsAdded, bilan.numLocationsAdded))
+                    + "<br>" + resume;
+        }
+        ((android.widget.TextView) contenu.findViewById(R.id.resume)).setText(
+                androidx.core.text.HtmlCompat.fromHtml(resume, androidx.core.text.HtmlCompat.FROM_HTML_MODE_LEGACY));
+
+        final String detail = detailTechnique(bilan);
+        ((android.widget.TextView) contenu.findViewById(R.id.detail)).setText(detail);
+
+        new com.google.android.material.dialog.MaterialAlertDialogBuilder(requireContext())
+                .setTitle(rienRestaure(bilan) ? R.string.restauration_impossible : R.string.restauration_incomplete)
+                .setView(contenu)
+                .setNegativeButton(R.string.copier, (d, w) -> {
+                    android.content.ClipboardManager pressePapiers = (android.content.ClipboardManager)
+                            requireContext().getSystemService(Context.CLIPBOARD_SERVICE);
+                    pressePapiers.setPrimaryClip(android.content.ClipData.newPlainText(
+                            getString(R.string.restauration_incomplete), detail));
+                })
+                .setPositiveButton(R.string.fermer, null)
+                .show();
     }
 
     @Override

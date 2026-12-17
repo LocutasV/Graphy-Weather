@@ -8,3 +8,6 @@
 
 # Needed by Gson to read generic lists such as List<Float>
 -keepattributes Signature, *Annotation*, InnerClasses, EnclosingMethod
+
+# Keep file names and line numbers, so the details of an error say where it happened
+-keepattributes SourceFile, LineNumberTable
