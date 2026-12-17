@@ -3,7 +3,7 @@
 <resources xmlns:tools="http://schemas.android.com/tools" tools:ignore="TypographyEllipsis">
 
     <string name="app_description">Widget météo 4x1 : les prévisions détaillées des 24 prochaines heures, avec le vent et les rafales.</string>
-    <string name="widget_loading">Chargement d’AF Wind…</string>
+    <string name="widget_loading">Chargement de Gust Busters…</string>
 
 	<!-- Ancienne aide détaillée -->
 	<string name="quick_start">Pour commencer</string>
@@ -51,7 +51,7 @@
  	<string name="widget_failed_to_draw">Le widget n’a pas pu être dessiné</string>
 	<string name="must_select_location">Choisis d’abord un lieu</string>
 
-	<string name="title_configure">Widget AF Wind</string>
+	<string name="title_configure">Widget Gust Busters</string>
 	<string name="button_add_widget_label">Ajouter le widget</string>
 	<string name="location_selector_no_items_title">Aucun lieu pour l’instant</string>
 	<string name="dialog_search_location">Chercher un lieu</string>
@@ -171,7 +171,7 @@
 	<string name="export_settings_done_toast">Réglages sauvegardés</string>
 	<string name="export_settings_failed_toast">La sauvegarde n’a pas pu être écrite</string>
 	<string name="import_settings_done_toast">Réglages restaurés (%1$d lieux ajoutés).</string>
-	<string name="import_settings_failed_toast">Ce fichier n’est pas une sauvegarde d’AF Wind</string>
+	<string name="import_settings_failed_toast">Ce fichier n’est pas une sauvegarde de Gust Busters</string>
 	<!-- Restauration : ce qui a marché, ce qui a bloqué, et le détail à copier -->
 	<string name="restauration_incomplete">Restauration incomplète</string>
 	<string name="restauration_impossible">Restauration impossible</string>
@@ -226,20 +226,20 @@
 
 	<!-- Kit graphisme : signature, accueil, réglages, À propos -->
 	<string name="signature">Rafales comprises.</string>
-	<string name="pied_version">AF Wind %1$s · GPL-3.0</string>
+	<string name="pied_version">Gust Busters %1$s · GPL-3.0</string>
 	<string name="enregistrer">Enregistrer</string>
 
 	<string name="accueil_pas_de_widget">Pas encore de widget sur ton écran d’accueil</string>
 	<string name="accueil_pas_de_widget_texte">Ajoute-le, puis choisis un lieu : c’est tout.</string>
-	<string name="accueil_pas_de_widget_geste">Appuie longuement sur ton écran d’accueil, puis Widgets › AF Wind, et choisis un lieu.</string>
+	<string name="accueil_pas_de_widget_geste">Appuie longuement sur ton écran d’accueil, puis Widgets › Gust Busters, et choisis un lieu.</string>
 	<string name="accueil_mes_widgets">Mes widgets</string>
 	<string name="accueil_widget_n">Widget %1$d · fond %2$s</string>
 	<string name="accueil_sans_lieu">Pas encore de lieu</string>
 	<string name="accueil_touche_un_widget">Touche un widget pour changer ses réglages.</string>
-	<string name="accueil_en_poser_un_autre">Pour en poser un autre : appui long sur un espace libre de l’écran d’accueil, puis Widgets › AF Wind.</string>
+	<string name="accueil_en_poser_un_autre">Pour en poser un autre : appui long sur un espace libre de l’écran d’accueil, puis Widgets › Gust Busters.</string>
 	<string name="accueil_reglages_ou">Ses réglages s’ouvrent dès que tu le poses. Tu les retrouveras ici, ou par appui long sur le widget, puis le crayon.</string>
 	<string name="accueil_lire_le_widget">Lire le widget</string>
-	<string name="accueil_apercu_description">Exemple du widget AF Wind</string>
+	<string name="accueil_apercu_description">Exemple du widget Gust Busters</string>
 	<string name="aide_temperatures">Températures</string>
 	<string name="aide_temperatures_texte">La courbe des 24 prochaines heures, rouge au-dessus de 0 °C, bleue en dessous. La zone ombrée descend jusqu’au ressenti.</string>
 	<string name="aide_pluie">Pluie</string>

@@ -345,7 +345,7 @@ public class AfPreferenceFragment extends PreferenceFragmentCompat implements
 
         } else if (preference == mExportPref) {
             String date = new SimpleDateFormat("yyyy-MM-dd", Locale.US).format(new Date());
-            exportSettingsLauncher.launch("af-wind-settings-" + date + ".json");
+            exportSettingsLauncher.launch("gust-busters-" + date + ".json");
             return true;
 
         } else if (preference == mImportPref) {
