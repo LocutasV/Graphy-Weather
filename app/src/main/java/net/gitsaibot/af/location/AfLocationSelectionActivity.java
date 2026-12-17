@@ -36,11 +36,6 @@ import java.util.List;
 
 public class AfLocationSelectionActivity extends net.gitsaibot.af.kit.KitActivity implements View.OnClickListener {
 
-	@Override
-	protected boolean bordABord() {
-		return false; // écran repris de l'app d'origine : il garde sa mise en page
-	}
-
 
     private LocationViewModel locationViewModel;
     private SimpleCursorAdapter mAdapter;
@@ -57,7 +52,7 @@ public class AfLocationSelectionActivity extends net.gitsaibot.af.kit.KitActivit
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         mContext = this;
-        setContentView(R.layout.location_selection_list);
+        setContentViewAvecBarre(R.layout.location_selection_list, getString(R.string.location_settings_title));
 
         ListView listView = findViewById(android.R.id.list);
         listView.setEmptyView(findViewById(R.id.ListItemTitle));

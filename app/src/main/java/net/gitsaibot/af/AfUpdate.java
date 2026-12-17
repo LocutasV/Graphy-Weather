@@ -329,8 +329,8 @@ public class AfUpdate {
 
         mAfSettings.setWidgetState(WIDGET_STATE_RENDER);
 
-        PendingIntent configurationIntent = AfUtils.buildConfigurationIntent(mContext, mAfWidgetInfo.getWidgetUri());
-        updateView.setOnClickPendingIntent(R.id.widgetContainer, configurationIntent);
+        // Comme The Fridge Door : toucher le widget ne fait rien. Ses réglages s'ouvrent depuis l'app
+        // (Mes widgets) ou par le crayon du lanceur ; un widget sans lieu ou en erreur les ouvre encore.
         AppWidgetManager.getInstance(mContext).updateAppWidget(mAfWidgetInfo.getAppWidgetId(), updateView);
     }
 

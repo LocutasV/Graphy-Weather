@@ -194,6 +194,12 @@
 	<string name="accueil_pas_de_widget">Pas encore de widget sur ton écran d’accueil</string>
 	<string name="accueil_pas_de_widget_texte">Ajoute-le, puis choisis un lieu : c’est tout.</string>
 	<string name="accueil_pas_de_widget_geste">Appuie longuement sur ton écran d’accueil, puis Widgets › AF Wind, et choisis un lieu.</string>
+	<string name="accueil_mes_widgets">Mes widgets</string>
+	<string name="accueil_widget_n">Widget %1$d · fond %2$s</string>
+	<string name="accueil_sans_lieu">Pas encore de lieu</string>
+	<string name="accueil_touche_un_widget">Touche un widget pour changer ses réglages.</string>
+	<string name="accueil_en_poser_un_autre">Pour en poser un autre : appui long sur un espace libre de l’écran d’accueil, puis Widgets › AF Wind.</string>
+	<string name="accueil_reglages_ou">Ses réglages s’ouvrent dès que tu le poses. Tu les retrouveras ici, ou par appui long sur le widget, puis le crayon.</string>
 	<string name="accueil_lire_le_widget">Lire le widget</string>
 	<string name="accueil_apercu_description">Exemple du widget AF Wind</string>
 	<string name="aide_temperatures">Températures</string>
