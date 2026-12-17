@@ -531,7 +531,7 @@ public class AfUtils {
 	{
 		StringBuilder userAgent = new StringBuilder();
 		
-		userAgent.append("AF Wind Widget");
+		userAgent.append("Gust Busters");
 
 		try {
 			PackageInfo pInfo = context.getPackageManager().getPackageInfo(context.getPackageName(), 0);

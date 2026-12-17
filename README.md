@@ -1,8 +1,8 @@
-# AF Wind Widget
+# Gust Busters
 
 *Gusts included.* — *Rafales comprises.*
 
-![AF Wind Widget](docs/screenshot.png)
+![Gust Busters](docs/screenshot.png)
 
 Personal fork of [AF Weather Widget](https://github.com/Gitsaibot/AF-Weather-Widget): the same compact graphical weather widget for Android, with **mean wind and gusts** (km/h) and forecasts from the **Météo-France models** (AROME, then ARPEGE) through [Open-Meteo](https://open-meteo.com/).
 
@@ -18,7 +18,7 @@ Personal fork of [AF Weather Widget](https://github.com/Gitsaibot/AF-Weather-Wid
 - **Weather icons**: the original color icons, or the monochrome [Meteocons](https://github.com/basmilius/meteocons) or [Material Symbols](https://github.com/google/material-design-icons) sets in a color of your choice, or the color Meteocons Flat and Line sets (Appearance → Weather icons).
 - **Backup and restore**: save the settings and locations to a file (Downloads, Google Drive...) and load them back, from the widget settings (My data).
 - **Smaller APK**: unused library code and resources are removed at build time.
-- The app is called "AF Wind" (`net.auborddulit.afwind`) and can be installed next to the original.
+- The app is called "Gust Busters" (formerly "AF Wind"; its id is still `net.auborddulit.afwind`) and can be installed next to the original.
 - **Common look** ([kit graphisme](https://github.com/auborddulit/kit-graphisme-app)): the widget follows the phone's light or dark mode (opaque, semi-transparent or transparent background), a home screen with an "Add widget" button and help to read the widget, app settings (theme, accent color, language) and an About screen. The widget settings apply as soon as they change.
 - **Languages**: English, French and German.
 
@@ -28,7 +28,7 @@ Every change makes GitHub build a new APK automatically (after the unit tests pa
 
 ## Licence
 
-AF Wind is under the [GPL-3.0](LICENSE). The original code it is based on is CC0 (see below).
+Gust Busters is under the [GPL-3.0](LICENSE). The original code it is based on is CC0 (see below).
 
 ## Signing key
 

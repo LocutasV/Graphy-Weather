@@ -38,6 +38,7 @@ import java.util.Map;
  */
 public final class AfSettingsBackup {
 
+	/** Ancien nom de l'app (AF Wind) : à ne pas changer, sinon les sauvegardes déjà faites ne se restaurent plus. */
 	static final String FORMAT = "af-wind-settings";
 	static final int VERSION = 1;
 
@@ -175,7 +176,7 @@ public final class AfSettingsBackup {
 	static JSONObject checkFormat(String json) throws JSONException {
 		JSONObject root = new JSONObject(json);
 		if (!FORMAT.equals(root.optString("format"))) {
-			throw new JSONException("Not an AF Wind settings file");
+			throw new JSONException("Not a Gust Busters settings file");
 		}
 		return root;
 	}
