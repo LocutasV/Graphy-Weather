@@ -6,7 +6,7 @@
     <string name="widget_name" translatable="false">AF Wind</string>
     <string name="widget_loading">Loading AF Wind…</string>
 
-    <string name="device_profile_guide_link" translatable="false">&lt;a href=\"https://github.com/Gitsaibot/AF-Weather-Widget/wiki/Device-Profiles/\"&gt;Device Profile Guide&lt;/a&gt;</string>
+    <string name="device_profile_guide_url" translatable="false">https://github.com/Gitsaibot/AF-Weather-Widget/wiki/Device-Profiles/</string>
 
 	<string name="quick_start">Quick Start</string>
 	<string name="temperature_graph">Temperature graph</string>
@@ -73,6 +73,7 @@
 	
 	<string name="button_add_location">Add location</string>
 	
+	<string name="location_list_row_display_title">Display name:</string>
 	<string name="location_list_row_latitude">Latitude:</string>
 	<string name="location_list_row_longitude">Longitude:</string>
 	
@@ -194,7 +195,13 @@
 	<string name="device_profiles_title">Screen profiles</string>
 	<string name="device_profiles_summary">Exact widget size</string>
 	<string name="device_profiles_model">Model: </string>
-	<string name="device_profiles_orientation_mode">Orientation mode:</string>
+	<string name="device_profiles_orientation_mode">Orientation</string>
+	<string name="device_profiles_guide">Screen profile guide</string>
+	<string name="device_profiles_portrait_dimensions">Portrait size (pixels)</string>
+	<string name="device_profiles_landscape_dimensions">Landscape size (pixels)</string>
+	<string name="device_profiles_width">Width</string>
+	<string name="device_profiles_height">Height</string>
+	<string name="device_profiles_revert">Back to the default size</string>
 	<string name="device_profiles_activate_specific_dimensions">Activate device specific dimensions</string>
 	<string name="device_profiles_calibrate_button">Calibrate</string>
 
