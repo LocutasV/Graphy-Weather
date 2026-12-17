@@ -1,9 +1,24 @@
-This app is a fork of aix weather widget which is no longer actively developed. It is a compact graphical weather graph as a single row Android widget. It was written as a personal project in order to provide a compact graphical weather graph as a single row Android widget. The app met its original design goal at an early version, and most subsequent versions have been bug fixes.
+Gust Busters is a compact weather widget: a single graph on one row of the home screen, for the next 24 hours. Gusts included.
 
-The source code is dated and not shiny, and there are several hacks used in order to make a graphical widget work on Android. The source code is made public domain as it may provide utility for others.
+<b>What the widget shows</b>
 
-<b>Weather Sources:</b>
+* Hourly temperature, with a shaded area down to the feels-like temperature.
+* Rain as bars, plus the most it could rain.
+* Mean wind and strongest gust for each hour, in km/h. Above an adjustable threshold (40 km/h by default), they change color.
+* Clouds, as a grey veil at the top of the graph.
+* Moon phases over seven days.
 
-* <a href='https://api.met.no/#english'>Norwegian Meteorological Institute</a>
-* <a href='https://graphical.weather.gov/xml/rest.php'>National Weather Service</a>
-* time zones and geonames from the <a href='https://www.geonames.org/export/web-services.html#timezone'>GeoNames database</a>
+<b>Settings</b>
+
+* Several widgets, each with its own location.
+* Opaque, semi-transparent or transparent background, light or dark like the phone.
+* Colors, wind threshold and five weather icon sets to choose from.
+* Backup and restore of settings and locations to a file.
+* In English, French and German.
+
+<b>Data and privacy</b>
+
+* Forecasts from the Météo-France models (AROME, then ARPEGE) through Open-Meteo. The Norwegian Meteorological Institute is still available in the settings.
+* No account, no ads, no trackers. The app does not ask for the phone's location: you pick the place by hand.
+
+Gust Busters is derived from AF Weather Widget (Gitsaibot), itself based on aix weather widget. Free software, GPL-3.0 licence.

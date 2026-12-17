@@ -1,0 +1,24 @@
+Gust Busters est un widget météo compact : un seul graphique sur une ligne de l'écran d'accueil, pour les 24 prochaines heures. Rafales comprises.
+
+<b>Ce que montre le widget</b>
+
+* La température heure par heure, avec une zone ombrée jusqu'au ressenti.
+* La pluie en barres, et ce qu'il pourrait pleuvoir au plus.
+* Le vent moyen et la rafale la plus forte de chaque heure, en km/h. Au-dessus d'un seuil réglable (40 km/h au départ), ils changent de couleur.
+* Les nuages, en voile gris en haut du graphique.
+* Les phases de la lune sur sept jours.
+
+<b>Réglages</b>
+
+* Plusieurs widgets, chacun avec son lieu.
+* Fond opaque, semi-transparent ou transparent, en clair ou en sombre comme le téléphone.
+* Couleurs, seuil de vent et cinq jeux d'icônes météo au choix.
+* Sauvegarde et restauration des réglages et des lieux dans un fichier.
+* En français, en anglais et en allemand.
+
+<b>Données et vie privée</b>
+
+* Prévisions des modèles de Météo-France (AROME, puis ARPEGE) via Open-Meteo. L'Institut météorologique norvégien reste disponible dans les réglages.
+* Pas de compte, pas de publicité, pas de pisteur. L'app ne demande pas la position du téléphone : le lieu se choisit à la main.
+
+Gust Busters est dérivé d'AF Weather Widget (Gitsaibot), lui-même issu d'aix weather widget. Code libre, licence GPL-3.0.
