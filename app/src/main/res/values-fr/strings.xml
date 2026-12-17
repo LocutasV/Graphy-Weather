@@ -237,7 +237,7 @@
 	<string name="accueil_sans_lieu">Pas encore de lieu</string>
 	<string name="accueil_touche_un_widget">Touche un widget pour changer ses réglages.</string>
 	<string name="accueil_en_poser_un_autre">Pour en poser un autre : appui long sur un espace libre de l’écran d’accueil, puis Widgets › AF Wind.</string>
-	<string name="accueil_reglages_ou">Ses réglages s’ouvrent dès que tu le poses. Tu les retrouveras ici, ou en touchant le widget.</string>
+	<string name="accueil_reglages_ou">Ses réglages s’ouvrent dès que tu le poses. Tu les retrouveras ici, ou par appui long sur le widget, puis le crayon.</string>
 	<string name="accueil_lire_le_widget">Lire le widget</string>
 	<string name="accueil_apercu_description">Exemple du widget AF Wind</string>
 	<string name="aide_temperatures">Températures</string>
