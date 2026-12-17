@@ -18,7 +18,10 @@ import org.json.JSONArray;
 import org.json.JSONException;
 import org.json.JSONObject;
 
+import java.io.ByteArrayOutputStream;
 import java.io.IOException;
+import java.io.InputStream;
+import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.Iterator;
@@ -145,6 +148,28 @@ public final class AfSettingsBackup {
 			}
 		}
 		return result;
+	}
+
+	/**
+	 * Reads a whole backup file, then closes it. Files kept in a cloud or on a synced folder can
+	 * fail when they are closed: once everything is read, that does not matter, so it is ignored.
+	 */
+	static String readAll(InputStream in) throws IOException {
+		try {
+			ByteArrayOutputStream bytes = new ByteArrayOutputStream();
+			byte[] buffer = new byte[4096];
+			int n;
+			while ((n = in.read(buffer)) != -1) {
+				bytes.write(buffer, 0, n);
+			}
+			return new String(bytes.toByteArray(), StandardCharsets.UTF_8);
+		} finally {
+			try {
+				in.close();
+			} catch (IOException | RuntimeException ignored) {
+				// Everything is read, or the reading error is already on its way
+			}
+		}
 	}
 
 	static JSONObject checkFormat(String json) throws JSONException {

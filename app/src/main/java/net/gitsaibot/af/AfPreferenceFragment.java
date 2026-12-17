@@ -369,15 +369,19 @@ public class AfPreferenceFragment extends PreferenceFragmentCompat implements
         Context context = requireContext();
         AfSettingsBackup.RestoreResult result = null;
 
-        try (InputStream in = context.getContentResolver().openInputStream(uri)) {
+        // Le fichier est d'abord lu en entier. Une erreur à sa fermeture (fichier rangé dans un nuage
+        // ou un dossier synchronisé) ne doit pas faire passer une restauration réussie pour un échec.
+        String json = null;
+        try {
+            InputStream in = context.getContentResolver().openInputStream(uri);
             if (in == null) throw new java.io.IOException("No input stream");
-            String json = AfUtils.convertStreamToString(in);
-            result = AfSettingsBackup.restoreBackup(context, json);
+            json = AfSettingsBackup.readAll(in);
         } catch (Exception e) {
             Log.d(TAG, "importSettings(): could not read the file: " + e);
-            if (result == null) result = new AfSettingsBackup.RestoreResult();
+            result = new AfSettingsBackup.RestoreResult();
             result.fail(AfSettingsBackup.Step.READ_FILE, 0, e);
         }
+        if (json != null) result = AfSettingsBackup.restoreBackup(context, json);
 
         try {
             if (result.selectedLocation != null && mAfWidgetInfo != null) {

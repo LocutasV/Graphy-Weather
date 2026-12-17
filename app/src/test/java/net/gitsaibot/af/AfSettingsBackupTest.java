@@ -8,6 +8,10 @@ import org.json.JSONException;
 import org.json.JSONObject;
 import org.junit.Test;
 
+import java.io.ByteArrayInputStream;
+import java.io.IOException;
+import java.io.InputStream;
+import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
@@ -131,5 +135,35 @@ public class AfSettingsBackupTest {
 		assertEquals(AfSettingsBackup.Step.LOCATION, result.failedStep);
 		assertEquals(3, result.failedIndex);
 		assertTrue(result.describeFailure().contains("first"));
+	}
+
+	/* ---------- Reading the file ---------- */
+
+	/** A file that reads well but fails when closed, as some cloud or synced folders do. */
+	static InputStream failsWhenClosed(String content) {
+		return new ByteArrayInputStream(content.getBytes(StandardCharsets.UTF_8)) {
+			@Override
+			public void close() throws IOException {
+				throw new IOException("Simulated failure when closing the file");
+			}
+		};
+	}
+
+	@Test
+	public void readsAFileThatFailsWhenClosed() throws IOException {
+		StringBuilder longText = new StringBuilder("{\"format\":\"af-wind-settings\",\"note\":\"");
+		for (int i = 0; i < 500; i++) longText.append("Pyrénées ");
+		longText.append("\"}");
+		assertEquals(longText.toString(), AfSettingsBackup.readAll(failsWhenClosed(longText.toString())));
+	}
+
+	@Test(expected = IOException.class)
+	public void reportsAFileThatCannotBeRead() throws IOException {
+		AfSettingsBackup.readAll(new InputStream() {
+			@Override
+			public int read() throws IOException {
+				throw new IOException("Simulated failure when reading the file");
+			}
+		});
 	}
 }

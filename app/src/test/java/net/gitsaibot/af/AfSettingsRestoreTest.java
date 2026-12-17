@@ -30,6 +30,7 @@ import org.robolectric.RobolectricTestRunner;
 import org.robolectric.shadows.ShadowDialog;
 
 import java.io.ByteArrayInputStream;
+import java.io.InputStream;
 import java.nio.charset.StandardCharsets;
 
 /**
@@ -172,10 +173,13 @@ public class AfSettingsRestoreTest {
 
 	/** Ouvre le réglage d'un nouveau widget, restaure [sauvegarde], puis lance la vérification. */
 	private static void restaurerDansLEcran(String sauvegarde, Verification verification) {
+		restaurerDansLEcran(new ByteArrayInputStream(sauvegarde.getBytes(StandardCharsets.UTF_8)), verification);
+	}
+
+	private static void restaurerDansLEcran(InputStream contenu, Verification verification) {
 		Context context = ApplicationProvider.getApplicationContext();
 		Uri fichier = Uri.parse("content://exemple.documents/document/af-wind-settings-2026-12-17.json");
-		shadowOf(context.getContentResolver()).registerInputStream(
-				fichier, new ByteArrayInputStream(sauvegarde.getBytes(StandardCharsets.UTF_8)));
+		shadowOf(context.getContentResolver()).registerInputStream(fichier, contenu);
 
 		Intent intent = new Intent(context, AfPreferenceActivity.class)
 				.setAction(AppWidgetManager.ACTION_APPWIDGET_CONFIGURE)
@@ -225,6 +229,13 @@ public class AfSettingsRestoreTest {
 			assertFalse(detail, detail.contains("Fictif"));
 			assertFalse(detail, detail.contains("Imaginaire"));
 		});
+	}
+
+	/** Un fichier rangé dans un nuage peut échouer à la fermeture : la restauration reste réussie. */
+	@Test
+	public void ecranReussitMemeSiLaFermetureDuFichierEchoue() {
+		restaurerDansLEcran(AfSettingsBackupTest.failsWhenClosed(SAUVEGARDE), ecran ->
+				assertEquals(ecran.getString(R.string.import_settings_done_toast, 2), texteDuBandeau(ecran)));
 	}
 
 	@Test
