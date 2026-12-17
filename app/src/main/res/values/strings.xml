@@ -311,6 +311,38 @@
 	<string name="export_settings_failed_toast">Could not save the settings</string>
 	<string name="import_settings_done_toast">Settings restored (%1$d places added).</string>
 	<string name="import_settings_failed_toast">This file is not an AF Wind settings backup</string>
+	<!-- Restore: what worked, what did not, and the details to copy -->
+	<string name="restauration_incomplete">Restore incomplete</string>
+	<string name="restauration_impossible">Restore failed</string>
+	<plurals name="restauration_lieux_bloques">
+		<item quantity="one">Restore incomplete. %d place could not be added.</item>
+		<item quantity="other">Restore incomplete. %d places could not be added.</item>
+	</plurals>
+	<string name="restauration_incomplete_bandeau">Restore incomplete. Tap “Details” to see what went wrong.</string>
+	<string name="restauration_fichier_illisible">This file could not be read. Pick it again.</string>
+	<string name="detail">Details</string>
+	<string name="copier">Copy</string>
+	<string name="fermer">Close</string>
+	<plurals name="nb_reglages">
+		<item quantity="one">%d setting</item>
+		<item quantity="other">%d settings</item>
+	</plurals>
+	<plurals name="nb_lieux">
+		<item quantity="one">%d place</item>
+		<item quantity="other">%d places</item>
+	</plurals>
+	<string name="restauration_restaure"><![CDATA[<b>Restored:</b> %1$s and %2$s.]]></string>
+	<string name="restauration_bloque"><![CDATA[<b>Blocked:</b> %1$s.]]></string>
+	<string name="restauration_explication">Copy these details to pass them on. They contain neither the name nor the position of your places.</string>
+	<string name="restauration_detail_entete" translatable="false">%1$s %2$s · Android %3$s</string>
+	<string name="restauration_detail_etape">Step: %1$s</string>
+	<string name="restauration_detail_erreur">Error: %1$s</string>
+	<string name="etape_lecture">reading the file</string>
+	<string name="etape_format">checking the file</string>
+	<string name="etape_reglages">writing the settings</string>
+	<string name="etape_lieu">adding place no. %1$d</string>
+	<string name="etape_lieu_choisi">choosing the widget’s place</string>
+	<string name="etape_affichage">showing the result</string>
 	<!-- Weather icons -->
 	<string name="icon_style_string" translatable="false">icon_style_string</string>
 	<string name="icon_color_int" translatable="false">icon_color_int</string>

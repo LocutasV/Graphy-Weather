@@ -14,6 +14,7 @@ import android.text.Spanned;
 import android.text.TextPaint;
 import android.text.style.ForegroundColorSpan;
 import android.text.style.MetricAffectingSpan;
+import android.view.ContextThemeWrapper;
 import android.view.Gravity;
 import android.view.View;
 import android.view.ViewGroup;
@@ -130,9 +131,41 @@ public final class Ecrans {
 
     /** Bandeau en bas de l'écran (le guide de style remplace les petits messages par des bandeaux). */
     public static void bandeau(Activity a, CharSequence texte) {
+        bandeau(a, texte, null, null);
+    }
+
+    /**
+     * Bandeau avec un bouton ([action], par exemple « Détail ») : il reste affiché plus longtemps,
+     * le temps de lire et de toucher le bouton. Il se pose au-dessus du bouton du bas de l'écran.
+     */
+    public static void bandeau(Activity a, CharSequence texte, CharSequence action, Runnable onAction) {
         View racine = a.findViewById(R.id.racine);
         if (racine == null) racine = a.findViewById(android.R.id.content);
-        Snackbar.make(racine, texte, Snackbar.LENGTH_LONG).show();
+        Snackbar s = Snackbar.make(racine, texte, action == null ? Snackbar.LENGTH_LONG : DUREE_BANDEAU_AVEC_BOUTON);
+        s.setTextMaxLines(3);
+        // Couleurs du kit, inversées par rapport à l'écran : fond couleur du texte, texte couleur du fond.
+        s.setBackgroundTint(a.getColor(KIT_TEXTE));
+        s.setTextColor(a.getColor(io.github.auborddulit.kit.base.R.color.kit_fond));
+        if (action != null && onAction != null) {
+            s.setAction(action, v -> onAction.run());
+            s.setActionTextColor(accentInverse(a));
+        }
+        View boutonDuBas = a.findViewById(R.id.bottomBar);
+        if (boutonDuBas != null) s.setAnchorView(boutonDuBas);
+        s.show();
+    }
+
+    private static final int DUREE_BANDEAU_AVEC_BOUTON = 10000; // millisecondes
+
+    /** Couleur d'accent de l'autre thème (clair ou sombre) : lisible sur le fond inversé du bandeau. */
+    private static int accentInverse(Activity a) {
+        Configuration conf = new Configuration(a.getResources().getConfiguration());
+        conf.uiMode = (conf.uiMode & ~Configuration.UI_MODE_NIGHT_MASK)
+                | (sombre(a) ? Configuration.UI_MODE_NIGHT_NO : Configuration.UI_MODE_NIGHT_YES);
+        Context inverse = new ContextThemeWrapper(a.createConfigurationContext(conf), R.style.AfTheme);
+        inverse.getTheme().applyStyle(Apparence.surcouche(Apparence.accent(a)), true);
+        return MaterialColors.getColor(inverse, androidx.appcompat.R.attr.colorPrimary,
+                inverse.getColor(io.github.auborddulit.kit.base.R.color.kit_sarcelle));
     }
 
     /** Ouvre une adresse dans le navigateur ; sans navigateur, l'adresse s'affiche dans un bandeau. */
