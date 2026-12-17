@@ -53,11 +53,7 @@ public final class KitCartes extends RecyclerView.ItemDecoration {
         f.setDivider(null);
         sansPlaceIcone(f.getPreferenceScreen());
         RecyclerView liste = f.getListView();
-        // La liste a déjà la décoration des traits d'AndroidX : on cherche la nôtre, pas un compte à zéro
-        for (int i = 0; i < liste.getItemDecorationCount(); i++) {
-            if (liste.getItemDecorationAt(i) instanceof KitCartes) return;
-        }
-        liste.addItemDecoration(new KitCartes(f.requireContext(), f));
+        if (liste.getItemDecorationCount() == 0) liste.addItemDecoration(new KitCartes(f.requireContext(), f));
     }
 
     /** Les réglages du kit n'ont pas d'icône : on ne leur garde pas de place à gauche. */

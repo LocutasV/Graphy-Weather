@@ -41,6 +41,10 @@ public class AfDeviceProfileActivity extends net.gitsaibot.af.kit.KitActivity
 				   OnKeyListener
 {
 
+	@Override
+	protected boolean bordABord() {
+		return false; // écran repris de l'app d'origine : il garde sa mise en page
+	}
 
 	private static final String TAG = "AfDeviceProfileActivity";
 	
@@ -110,7 +114,8 @@ public class AfDeviceProfileActivity extends net.gitsaibot.af.kit.KitActivity
 		
 		mAfSettings = AfSettings.build(this, mAfWidgetInfo);
 		
-		setContentViewAvecBarre(R.layout.activity_device_profiles, getString(R.string.device_profiles_title));
+		setContentView(R.layout.activity_device_profiles);
+		Objects.requireNonNull(getSupportActionBar()).show();
 		setupUIElements();
 		initialize();
 		updateUIState();

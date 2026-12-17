@@ -87,7 +87,7 @@ public class AfPreferenceFragment extends PreferenceFragmentCompat implements
                     if (result.getResultCode() == EXIT_CONFIGURATION) {
                         mActivateCalibrationMode = true;
 
-                        boolean editMode = mActionEdit;
+                        boolean editMode = Intent.ACTION_EDIT.equals(getActivity().getIntent().getAction());
 
                         if (editMode) {
                             int activeCalibrationTarget = mAfSettings.getCalibrationTarget();
@@ -185,25 +185,11 @@ public class AfPreferenceFragment extends PreferenceFragmentCompat implements
                 return;
             }
 
-            // Crayon du lanceur sur un widget déjà réglé : on garde ses réglages au lieu de repartir de zéro
-            AfWidgetInfo existant = null;
-            try {
-                existant = AfWidgetInfo.build(getContext(),
-                        ContentUris.withAppendedId(AfProvider.AfWidgets.CONTENT_URI, appWidgetId));
-            } catch (Exception e) {
-                // widget inconnu : c'est un nouveau widget
-            }
+            AfUtils.deleteWidget(getContext(), appWidgetId);
 
-            if (existant != null && existant.getViewInfo() != null && existant.getViewInfo().getLocationInfo() != null) {
-                mActionEdit = true;
-                mAfWidgetInfo = existant;
-            } else {
-                AfUtils.deleteWidget(getContext(), appWidgetId);
+            mAfWidgetInfo = new AfWidgetInfo(appWidgetId, AfProvider.AfWidgets.SIZE_LARGE_TINY, null);
 
-                mAfWidgetInfo = new AfWidgetInfo(appWidgetId, AfProvider.AfWidgets.SIZE_LARGE_TINY, null);
-
-                Log.d(TAG, "Commit=" + mAfWidgetInfo.commit(getContext()));
-            }
+            Log.d(TAG, "Commit=" + mAfWidgetInfo.commit(getContext()));
         }
 
         Log.d(TAG, "onCreate(): " + mAfWidgetInfo.toString());
@@ -332,7 +318,7 @@ public class AfPreferenceFragment extends PreferenceFragmentCompat implements
 
         } else if (preference == mDeviceProfilePref) {
             Intent intent = new Intent(getContext(), AfDeviceProfileActivity.class);
-            intent.setAction(mActionEdit ? Intent.ACTION_EDIT : getActivity().getIntent().getAction());
+            intent.setAction(getActivity().getIntent().getAction());
             intent.setData(mAfWidgetInfo.getWidgetUri());
             deviceProfileLauncher.launch(intent);
             return true;
