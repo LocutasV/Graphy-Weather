@@ -24,7 +24,7 @@ Personal fork of [AF Weather Widget](https://github.com/Gitsaibot/AF-Weather-Wid
 
 ## Install on the phone
 
-Every change makes GitHub build a new APK automatically (after the unit tests pass). Open the [Releases](https://github.com/auborddulit/AF-Wind-Widget/releases) page on the phone, download the `.apk` of the latest version and open it. New versions install over the previous one and keep the settings. Only the 5 latest versions are kept.
+Every change makes GitHub build a new APK automatically (after the unit tests pass). Open the [Releases](https://github.com/auborddulit/gust-busters/releases) page on the phone, download the `.apk` of the latest version and open it. New versions install over the previous one and keep the settings. Only the 5 latest versions are kept.
 
 ## Licence
 
