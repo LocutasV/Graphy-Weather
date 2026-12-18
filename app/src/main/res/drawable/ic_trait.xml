@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Icône au trait d'AF Wind (même dessin que branding/arcticons/af_wind.svg). Couleur : celle du texte. -->
+<!-- Icône au trait de Gust Busters (même dessin que branding/arcticons/gust_busters.svg). Couleur : celle du texte. -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="40dp" android:height="40dp" android:viewportWidth="48" android:viewportHeight="48"
     android:tint="@color/kit_texte">

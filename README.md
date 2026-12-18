@@ -46,6 +46,5 @@ Without these secrets, the build of a pull request still works with a test key (
 - Sun and moon rise/set: [Norwegian Meteorological Institute (MET Norway)](https://api.met.no/).
 - Weather icons: owned by MET Norway, via their [weathericon API](https://api.met.no/weatherapi/weathericon/2.0/documentation).
 - Extra weather icons: [Meteocons](https://github.com/basmilius/meteocons) by Bas Milius (MIT) and [Material Symbols](https://github.com/google/material-design-icons) by Google (Apache 2.0) — licences in [`licenses/`](licenses/).
-- App icon: [bharathp666 (DeviantArt)](http://bharathp666.deviantart.com/).
-- Line icon for [Arcticons](https://github.com/Arcticons-Team/Arcticons): [`branding/arcticons/af_wind.svg`](branding/arcticons/af_wind.svg).
+- Line icon for [Arcticons](https://github.com/Arcticons-Team/Arcticons): [`branding/arcticons/gust_busters.svg`](branding/arcticons/gust_busters.svg).
 - Common look: [kit graphisme](https://github.com/auborddulit/kit-graphisme-app) (MIT), with the [Outfit](https://github.com/Outfitio/Outfit-Fonts) font (SIL Open Font License 1.1).
