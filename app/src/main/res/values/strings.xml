@@ -413,6 +413,6 @@
 	<string name="envoi_met_nom" translatable="false">MET Norway</string>
 	<string name="envoi_met">The position, for sunrise and sunset (and the forecasts if you choose this source).</string>
 	<string name="d_apres">Based on AF Weather Widget, by Gitsaibot</string>
-	<string name="credits_autres">Weather icons: MET Norway. App icon: bharathp666. Original code: AF Weather Widget by Gitsaibot (CC0).</string>
+	<string name="credits_autres">Weather icons: MET Norway. Original code: AF Weather Widget by Gitsaibot (CC0).</string>
 
 </resources>

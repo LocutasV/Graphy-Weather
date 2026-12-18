@@ -256,6 +256,6 @@
 	<string name="envoi_open_meteo">La position des lieux choisis, pour les prévisions Météo-France, et le nom tapé pour chercher un lieu.</string>
 	<string name="envoi_met">La position, pour le lever et le coucher du soleil (et les prévisions si tu choisis cette source).</string>
 	<string name="d_apres">D’après AF Weather Widget, de Gitsaibot</string>
-	<string name="credits_autres">Icônes météo : MET Norway. Icône de l’app : bharathp666. Code d’origine : AF Weather Widget, de Gitsaibot (CC0).</string>
+	<string name="credits_autres">Icônes météo : MET Norway. Code d’origine : AF Weather Widget, de Gitsaibot (CC0).</string>
 
 </resources>
