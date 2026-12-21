@@ -1,0 +1,5 @@
+First release of Graphy Weather (fork of AF Wind Widget):
+* New data source: KMI / IRM (Belgium, the Netherlands, Luxembourg), with KMI city search
+* The graph shows all the hourly forecast of the source, up to 24 hours
+* Scrollable graph: tap the left or right edge of the widget (setting: width of one hour)
+* Data sources and licences in the help screen

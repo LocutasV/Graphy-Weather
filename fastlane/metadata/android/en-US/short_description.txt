@@ -1,0 +1,1 @@
+Compact weather graph widget: temperature, rain, wind and gusts

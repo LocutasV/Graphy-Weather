@@ -1,0 +1,88 @@
+## Before the first build: set the identity of your fork
+
+Edit [`gradle.properties`](gradle.properties):
+
+```properties
+afwind.applicationId=io.github.<your-github-name>.afwindkmi
+afwind.projectUrl=https://github.com/<your-github-name>/AF-Wind-KMI
+afwind.userAgentContact=https://github.com/<your-github-name>/AF-Wind-KMI/issues
+```
+
+The application id must be unique and **cannot change after the first F-Droid
+release**. The URL and contact are sent in the User-Agent header, as required
+by MET Norway's terms and recommended by the KMI API documentation. Rename
+`fdroid/io.github.afwindkmi.widget.yml` to match the application id.
+
+## Build with Android Studio
+
+1. Install a recent Android Studio (one that supports Android Gradle Plugin 8.13) with the Android SDK Platform 36.
+2. *File → Open…* and select this folder (the one containing `settings.gradle.kts`).
+   Android Studio downloads Gradle 9.2.1 (wrapper) and the dependencies.
+3. Gradle JDK: *Settings → Build, Execution, Deployment → Build Tools →
+   Gradle → Gradle JDK* = **17** (the release workflow and F-Droid must use the
+   same major version for reproducible builds; 21 also builds fine for debugging).
+4. Run the `app` configuration (debug build, id suffix `.debug`, installs next
+   to a release build). Add the widget from the home screen widget list.
+
+Command line equivalents:
+
+```sh
+./gradlew testReleaseUnitTest      # unit tests (KMI parser on recorded answers, scrolling)
+./gradlew assembleDebug            # app/build/outputs/apk/debug/
+./gradlew assembleRelease          # unsigned unless a key is configured (see below)
+```
+
+## Release signing (never committed)
+
+Create a key once and keep it safe (losing it means users cannot update):
+
+```sh
+keytool -genkeypair -v -keystore release.jks -alias afwindkmi -keyalg RSA -keysize 4096 -validity 10000
+```
+
+Local signed builds: create `keystore.properties` at the repository root
+(it is in `.gitignore`):
+
+```properties
+storeFile=/absolute/path/to/release.jks
+storePassword=...
+keyAlias=afwindkmi
+keyPassword=...
+```
+
+GitHub releases: add the secrets `KEYSTORE_BASE64` (`base64 -w0 release.jks`),
+`KEYSTORE_PASSWORD`, `KEY_ALIAS`, `KEY_PASSWORD`. Pushing a tag `v1.0.0`
+builds, signs and publishes `AF-Wind-KMI-1.0.0.apk`
+([workflow](.github/workflows/android.yml)).
+
+## Releasing a new version
+
+1. Increase `versionCode` and `versionName` in `app/build.gradle.kts`.
+2. Add `fastlane/metadata/android/en-US/changelogs/<versionCode>.txt`.
+3. Commit, tag `v<versionName>`, push the tag. The workflow publishes the
+   signed APK. F-Droid picks up the new tag automatically.
+
+## Publishing on F-Droid (reproducible build)
+
+1. Push the code to a public repository; set your URLs in `gradle.properties`
+   and in `fdroid/*.yml`.
+2. Publish a signed release (tag `v1.0.0`) as described above.
+3. Get your certificate fingerprint:
+   `apksigner verify --print-certs AF-Wind-KMI-1.0.0.apk` → `SHA-256 digest`,
+   lowercase without colons → `AllowedAPKSigningKeys` in the yml.
+4. Check reproducibility yourself (optional but recommended): build
+   `assembleRelease` **without** key on a clean checkout of the tag with JDK 17,
+   then compare with your signed APK using F-Droid's
+   [`apksigcopier`](https://github.com/obfusk/apksigcopier):
+   `apksigcopier compare AF-Wind-KMI-1.0.0.apk --unsigned app-release-unsigned.apk`.
+5. Fork [fdroiddata](https://gitlab.com/fdroid/fdroiddata), add the yml as
+   `metadata/<applicationId>.yml`, run `fdroid lint` / `fdroid build -v -l <applicationId>`
+   if you can, and open a merge request
+   ([guide](https://f-droid.org/docs/Submitting_to_F-Droid_Quick_Start_Guide/),
+   [reproducible builds](https://f-droid.org/docs/Reproducible_Builds/)).
+
+What was done in the build for reproducibility (`app/build.gradle.kts`):
+`dependenciesInfo { includeInApk = false }`, `vcsInfo.include = false`,
+ArtProfile tasks disabled, no build-time values (dates, CI run numbers, git
+hashes) in the APK, fixed versions of all dependencies and of the Gradle
+wrapper.

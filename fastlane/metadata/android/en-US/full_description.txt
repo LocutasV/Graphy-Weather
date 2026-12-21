@@ -1,0 +1,17 @@
+<p>Graphy Weather is a compact graphical weather widget for your home screen. One row of the widget shows a graph of the coming hours with:</p>
+<ul>
+<li>the <b>temperature</b> (a curve, in another colour below freezing),</li>
+<li>the <b>rain</b> (bars, one per hour),</li>
+<li>the <b>mean wind and the gusts</b> in km/h (two dots per hour linked by a line, with a strong wind threshold),</li>
+<li>weather symbols, day and night shading and, in the top line, the current wind, the location, the current temperature and the moon phases.</li>
+</ul>
+<p>The graph shows all the hourly forecast the data source provides, up to 24 hours. When it is longer than the widget, tap the left or right edge of the widget to scroll through it.</p>
+<p><b>Data sources</b> (chosen in the settings):</p>
+<ul>
+<li>Météo-France models (AROME, ARPEGE) through Open-Meteo &ndash; worldwide, default</li>
+<li>MET Norway (Norwegian Meteorological Institute) &ndash; worldwide</li>
+<li>KMI / IRM, the Royal Meteorological Institute of Belgium &ndash; Belgium, the Netherlands and Luxembourg</li>
+</ul>
+<p>No account, no API key, no ads, no tracking. Settings and locations can be saved to a file and restored.</p>
+<p>This app is a fork of AF Wind Widget, itself a fork of AF Weather Widget (aix weather widget). It is not affiliated with KMI/IRM, Météo-France, Open-Meteo or MET Norway.</p>
+<p><b>Anti-feature:</b> the KMI source uses the unofficial API of the KMI mobile app, a non-free network service.</p>
