@@ -1,1 +1,0 @@
-Widget météo en graphique : 24 h de prévisions, vent et rafales compris.

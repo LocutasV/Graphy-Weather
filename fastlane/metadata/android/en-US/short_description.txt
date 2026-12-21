@@ -1,1 +1,0 @@
-Graph weather widget: 24 hours of forecast, mean wind and gusts included.
