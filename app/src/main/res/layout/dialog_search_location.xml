@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:paddingLeft="20dip"
+    android:paddingTop="8dip"
+    android:paddingRight="20dip">
+
+    <EditText
+        android:id="@+id/edittext"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:hint="@string/location_search_hint"
+        android:importantForAutofill="no"
+        android:inputType="text"
+        android:maxLength="50" />
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="12dip"
+        android:text="@string/location_search_in" />
+
+    <RadioGroup
+        android:id="@+id/search_source"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical">
+
+        <RadioButton
+            android:id="@+id/search_source_kmi"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/location_search_source_kmi" />
+
+        <RadioButton
+            android:id="@+id/search_source_world"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/location_search_source_world" />
+    </RadioGroup>
+
+</LinearLayout>

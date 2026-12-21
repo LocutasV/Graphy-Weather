@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+	<string-array name="top_text_visibility_readable">
+		<item>@string/top_text_visibility_never</item>
+		<item>@string/top_text_visibility_landscape_only</item>
+		<item>@string/top_text_visibility_portrait_only</item>
+		<item>@string/top_text_visibility_always</item>
+	</string-array>
+	
+	<string-array name="top_text_visibility_code" translatable="false">
+		<item>1</item>
+		<item>2</item>
+		<item>3</item>
+		<item>4</item>
+	</string-array>
+
+	<string-array name="temperature_units_readable">
+		<item>@string/temperature_units_celsius</item>
+		<item>@string/temperature_units_fahrenheit</item>
+	</string-array>
+	
+	<string-array name="temperature_units_code" translatable="false">
+		<item>1</item>
+		<item>2</item>
+	</string-array>
+	
+	<string-array name="precipitation_units_readable">
+		<item>@string/precipitation_units_mm</item>
+		<item>@string/precipitation_units_inches</item>
+	</string-array>
+	
+	<string-array name="precipitation_units_code" translatable="false">
+		<item>1</item>
+		<item>2</item>
+	</string-array>
+
+	<string-array name="preference_update_rates_readable">
+		<item>Auto</item>
+		<item>3 hours</item>
+		<item>6 hours</item>
+		<item>12 hours</item>
+	</string-array>
+	
+	<string-array name="preference_update_rates_code" translatable="false">
+		<item>0</item>
+		<item>3</item>
+		<item>6</item>
+		<item>12</item>
+	</string-array>
+	
+	<string-array name="provider_readable">
+		<item>@string/provider_auto</item>
+		<item>@string/provider_met</item>
+		<item>@string/provider_kmi</item>
+	</string-array>
+	
+	<string-array name="icon_style_readable">
+		<item>Color (MET Norway)</item>
+		<item>Meteocons (monochrome)</item>
+		<item>Material Symbols (monochrome)</item>
+		<item>Meteocons Flat (color)</item>
+		<item>Meteocons Line (color)</item>
+	</string-array>
+
+	<string-array name="icon_style_code" translatable="false">
+		<item>1</item>
+		<item>2</item>
+		<item>3</item>
+		<item>4</item>
+		<item>5</item>
+	</string-array>
+
+	<string-array name="provider_code" translatable="false">
+		<item>1</item>
+		<item>2</item>
+		<item>3</item>
+	</string-array>
+
+	<string-array name="hour_width_readable">
+		<item>@string/hour_width_fit</item>
+		<item>@string/hour_width_12</item>
+		<item>@string/hour_width_16</item>
+		<item>@string/hour_width_20</item>
+		<item>@string/hour_width_24</item>
+	</string-array>
+
+	<string-array name="hour_width_code" translatable="false">
+		<item>0</item>
+		<item>12</item>
+		<item>16</item>
+		<item>20</item>
+		<item>24</item>
+	</string-array>
+
+	<string-array name="orientation_modes">
+		<item>Portrait &amp; Landscape</item>
+        <item>Portrait (locked)</item>
+        <item>Landscape (locked)</item>
+    </string-array>
+
+</resources>

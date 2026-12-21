@@ -1,0 +1,380 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools" tools:ignore="TypographyEllipsis">
+
+    <string name="app_description">Weather widget showing detailed 24-hour forecasts with wind and gusts in a 4x1 format.</string>
+
+    <string name="widget_name" translatable="false">Graphy Weather</string>
+    <string name="widget_loading">Loading weather...</string>
+
+    <string name="device_profile_guide_link" translatable="false">&lt;a href=\"https://github.com/Gitsaibot/AF-Weather-Widget/wiki/Device-Profiles/\"&gt;Device Profile Guide&lt;/a&gt;</string>
+
+	<string name="quick_start">Quick Start</string>
+	<string name="temperature_graph">Temperature graph</string>
+	<string name="precipitation">Precipitation</string>
+	<string name="top_bar_information">Top bar information</string>
+	<string name="wind_help_title">Wind and gusts</string>
+
+	<!-- IntroText -->
+	<string name="intro_text">After installing Graphy Weather, you must manually add the widget to your homescreen: When setting up a widget for the first time, the only thing which needs to be chosen is the location to view. The most recently saved settings will be used automatically when setting up a new widget. </string>
+
+	<!-- Temperature graph -->
+	<string name="temperature_graph_text">The temperature graph shows the temperature for the coming hours (all the hourly forecast of the data source, up to 24 hours), starting at the next full hour from the current time. NB:
+		For areas where data is only available in 3-hour intervals, the time axis will be aligned to match the available data.\n
+	</string>
+
+	<!-- Precipitation -->
+	<string name="precipitation_text">Precipitation is shown as blue bars, where the height of the bar indicates the amount of precipitation.
+		Each grid cell is a given amount of precipitation, as indicated in the top bar. Normally, each cell will be 1 mm, or 0.05 inches.
+		This means that a bar which is four cells high equates to four millimetres, or 0.2 inches of precipitation.\n
+
+		\nTo indicate the maximum and minimum amount of forecasted precipitation, both filled bars and patterned bars are used.
+		Patterned blue bars indicate the maximum amount of precipitation, while the filled blue bars indicate the minimum amount of precipitation.
+	</string>
+
+	<!-- Top bar information -->
+	<string name="top_bar_information_text">The top bar of the widget is used to indicate information for the current time.\n
+
+    	\n\u2022 After the wind icon: current mean wind and gust speed, in km/h ("2–24 km/h"). When wind is hidden, the Mean-Sea-Level-Pressure (MSLP) is shown instead, in hectopascals.
+    	\n\u2022 The row of moons shows the moon phases, today\'s phase bright in the middle, the phases before and after on each side. The new moon is the empty circle.
+    	\n\u2022 Relative Humidity (RH) is given as a percentage.
+    	\n\u2022 The number to the right of the relative humidity is the precipitation scaling, as described in the previous paragraph.
+    	\n\u2022 The number in the parenthesis after the location name indicates the current temperature at that location.
+	</string>
+
+	<!-- Wind and gusts -->
+	<string name="wind_help_text">The data source is chosen in the update settings: the Météo-France models (AROME, then ARPEGE) through Open-Meteo (default), MET Norway, or KMI / IRM, the Royal Meteorological Institute of Belgium (Belgium, the Netherlands and Luxembourg only; KMI gives no feels-like temperature, humidity or cloud cover).\n
+
+    	\n\u2022 Each hour, a dot shows the mean wind speed and a second dot the strongest gust, linked by a line. Speeds are in km/h, with the scale on the right side of the graph.
+    	\n\u2022 Above the strong wind threshold (40 km/h by default), dots and lines change color, and a dotted line marks the threshold.\n
+
+		\nThe threshold and the colors can be changed in the appearance settings, under Wind.\n
+
+		\n\u2022 The shaded area under the temperature line goes down to the feels-like temperature (wind and humidity included).
+		\n\u2022 The grey veil at the top shows the cloud cover: the cloudier, the lower it reaches.
+	</string>
+
+	<!-- InfoText -->
+	<string name="pressure_top" translatable="false">MSLP: %1$.0f hPa</string>
+	<string name="pressure_top_short" translatable="false">%1$.0f hPa</string>
+	<string name="humidity_top" translatable="false">RH: %1$.0f%%</string>
+	<string name="humidity_top_short" translatable="false">%1$.0f%%</string>
+	<string name="rain_scale_format" translatable="false">0.###</string>
+	<string name="rain_scale_top" translatable="false">%1$s %2$s</string>
+	<string name="rain_scale_unit_inches" translatable="false">in</string>
+	<string name="rain_scale_unit_mm" translatable="false">mm</string>
+	<string name="temperature_format" translatable="false">0.#</string>
+	<string name="temperature_unit_fahrenheit" translatable="false">\u00B0F</string>
+	<string name="temperature_unit_celsius" translatable="false">\u00B0C</string>
+	<string name="temperature_top" translatable="false">(%1$s%2$s)</string>
+	
+	<!-- Location selector -->
+	<string name="location_settings_title">Select Location</string>
+	<string name="location_settings_key" translatable="false">select_location</string>
+	
+	<string name="button_add_location">Add location</string>
+	
+	<string name="location_list_row_latitude">Latitude:</string>
+	<string name="location_list_row_longitude">Longitude:</string>
+	
+	<string name="location_list_context_title">Location: %s</string>
+	<string name="location_list_context_edit">Edit display title</string>
+ 	<string name="location_list_context_delete">Delete</string>
+ 	
+ 	<string name="invalid_search_input_toast">Invalid search input, please try a different search!</string>
+ 	<string name="location_search_results_select_dialog_title">Select a location</string>
+ 	<string name="location_search_no_results">No results found, please try a different search!</string>
+ 	<string name="location_empty_search_string_toast">Error: Empty search string.</string>
+	<string name="location_search_progress_dialog_title">Please wait...</string>
+ 	<string name="location_search_progress_dialog_message">Searching...</string>
+ 	<string name="location_search_no_connection_toast">Error: No internet connection</string>
+	<string name="location_search_error_toast">An error occurred during search.</string>
+	<string name="location_search_invalid_request_toast">Error: Invalid search request</string>
+
+ 	<string name="widget_no_weather_data">No weather data found.</string>
+ 	<string name="widget_failed_to_draw">Failed to draw widget</string>
+
+	<string name="must_select_location">You must set a location</string>
+
+	<string name="title_configure">AF Weather: Configure widget</string>
+	<string name="button_add_widget_label">Add widget</string>
+	
+	<string name="location_selector_no_items_title">No locations added</string>
+	
+	<string name="dialog_search_location">Search for location</string>
+
+	<string name="dialog_color_alpha">Alpha:</string>
+	<string name="dialog_color_code">HTML color code:</string>
+
+	<string name="input_hex_color">Input Hex Color</string>
+	<string name="select_color">Select Color</string>
+	<string name="color_picker">Color Picker</string>
+	<string name="hex_input">Hex Input</string>
+
+	<string name="apply_changes">Apply Changes</string>
+	<string name="add_widget">Add Widget</string>
+	<!-- BEGIN UNIT SETTINGS -->
+	<string name="unit_settings_title">Measurement Units</string>
+	<string name="unit_settings_summary">Set measurement units and rain scaling</string>
+
+	<string name="temperature_units_title">Temperature Unit</string>
+	<string name="temperature_units_celsius" translatable="false">Celsius</string>
+	<string name="temperature_units_fahrenheit" translatable="false">Fahrenheit</string>
+	
+	<string name="precipitation_units_title">Precipitation Unit</string>
+	<string name="precipitation_units_mm">Millimeters</string>
+	<string name="precipitation_units_inches">Inches</string>
+	
+	<string name="precipitation_units_invalid_number_toast">Precipitation scaling must be a number.</string>
+	<string name="precipitation_units_invalid_range_toast">Precipitation scaling must be greater than zero and less than 100.</string>
+	
+	<string name="precipitation_scaling_title_mm">Millimeters per cell</string>
+	<string name="precipitation_scaling_title_inches">Inches per cell</string>
+
+	<!-- BEGIN USER INTERFACE SETTINGS -->
+	<string name="ui_settings_title">UI Settings</string>
+	<string name="ui_settings_summary">Modify widget appearance</string>
+	
+	<string name="ui_settings_category_widget">Widget settings</string>
+	<string name="background_color_title">Background color</string>
+	<string name="pattern_color_title">Pattern color</string>
+	<string name="text_color_title">Text color</string>
+	<string name="top_text_visibility_title">Top text visibility</string>
+	<string name="top_text_visibility_never">Never</string>
+	<string name="top_text_visibility_landscape_only">Landscape Only</string>
+	<string name="top_text_visibility_portrait_only">Portrait Only</string>
+	<string name="top_text_visibility_always">Always</string>
+	
+	<string name="ui_settings_category_border">Border settings</string>
+	<string name="border_enabled_title">Widget border</string>
+	<string name="border_enabled_summary_on">Border enabled</string>
+	<string name="border_enabled_summary_off">Border disabled</string>
+	<string name="border_color_title">Border color</string>
+	<string name="border_thickness_title">Border thickness</string>
+	<string name="border_thickness_invalid_number_toast">Border thickness must be a number.</string>
+	<string name="border_thickness_invalid_range_toast">Border thickness must be zero or greater, and less than 20.</string>
+	<string name="border_rounding_title">Widget edge rounding</string>
+	<string name="border_rounding_invalid_number_toast">Widget edge rounding must be a number.</string>
+	<string name="border_rounding_invalid_range_toast">Widget edge rounding must be zero or greater, and less than 20.</string>
+	
+	<string name="ui_settings_category_day_effect">Daylight effect</string>
+	<string name="day_effect_title">Day/night effect</string>
+	<string name="day_effect_summary_on">Background effect enabled</string>
+	<string name="day_effect_summary_off">Background effect disabled</string>
+	<string name="day_color_title">Day background</string>
+	<string name="night_color_title">Night background</string>
+	
+	<string name="ui_settings_category_grid">Grid colors</string>
+	<string name="grid_color_title">Grid color</string>
+	<string name="grid_outline_color_title">Grid outline color</string>
+	
+	<string name="ui_settings_category_indicator">Indicator colors</string>
+	<string name="max_rain_color_title">Maximum rain</string>
+	<string name="min_rain_color_title">Minimum rain</string>
+	<string name="above_freezing_color_title">Above freezing</string>
+	<string name="below_freezing_color_title">Below freezing</string>
+
+	<!-- BEGIN SYSTEM SETTINGS -->
+	<string name="system_settings_title">Update Settings</string>
+	<string name="system_settings_summary">These settings are applied to all widgets</string>
+	
+	<string name="provider_title">Data source</string>
+	
+	<string name="awake_only_title">Only when awake</string>
+	<string name="awake_only_summary_on">The device will not be awoken to update weather data.</string>
+	<string name="awake_only_summary_off">Weather data will be updated even when the device is sleeping.</string>
+	
+	<string name="wifi_only_title">WiFi only</string>
+	<string name="wifi_only_summary_on">Weather data will only be updated when a WiFi connection is active.</string>
+	<string name="wifi_only_summary_off">Weather data will be updated using any connection type.</string>
+	
+	<string name="update_rate_title">Update rate</string>
+	<string name="update_rate_summary">Adjust how often weather data will be retrieved</string>
+	
+	<!-- BEGIN DEVICE PROFILES -->
+	<string name="device_profiles_title">Device Profiles</string>
+	<string name="device_profiles_summary">Set device specific widget dimensions</string>
+	<string name="device_profiles_model">Model: </string>
+	<string name="device_profiles_orientation_mode">Orientation mode:</string>
+	<string name="device_profiles_activate_specific_dimensions">Activate device specific dimensions</string>
+	<string name="device_profiles_calibrate_button">Calibrate</string>
+
+	<!-- BEGIN PREFERENCE STRINGS, DO NOT EDIT -->
+	<string name="temperature_units_string" translatable="false">temperature_units_string</string>
+    <string name="precipitation_units_string" translatable="false">precipitation_units_string</string>
+    <string name="precipitation_scaling_string" translatable="false">rain_scale_string</string>
+    
+    <string name="top_text_visibility_string" translatable="false">top_text_visibility_string</string>
+    
+    <string name="border_enabled_bool" translatable="false">border_enabled_bool</string>
+    <string name="border_color_int" translatable="false">border_color_int</string>
+    <string name="border_thickness_string" translatable="false">border_thickness_string</string>
+    <string name="border_rounding_string" translatable="false">border_rounding_string</string>
+    
+	<string name="background_color_int" translatable="false">background_color_int</string>
+	<string name="text_color_int" translatable="false">text_color_int</string>
+	<string name="pattern_color_int" translatable="false">pattern_color_int</string>
+	<string name="day_effect_bool" translatable="false">day_effect_bool</string>
+	<string name="day_color_int" translatable="false">day_color_int</string>
+	<string name="night_color_int" translatable="false">night_color_int</string>
+	<string name="grid_color_int" translatable="false">grid_color_int</string>
+	<string name="grid_outline_color_int" translatable="false">grid_outline_color_int</string>
+	<string name="max_rain_color_int" translatable="false">max_rain_color_int</string>
+	<string name="min_rain_color_int" translatable="false">min_rain_color_int</string>
+	<string name="above_freezing_color_int" translatable="false">above_freezing_color_int</string>
+	<string name="below_freezing_color_int" translatable="false">below_freezing_color_int</string>
+	
+	<string name="provider_string" translatable="false">global_provider_string</string>
+	<string name="awake_only_bool" translatable="false">global_awake_only_bool</string>
+	<string name="wifi_only_bool" translatable="false">global_wifi_only_bool</string>
+	<string name="update_rate_string" translatable="false">global_update_rate_string</string>
+	
+	<string name="preference_provider_string" translatable="false">global_temp_provider_string</string>
+	<string name="preference_awake_only_bool" translatable="false">global_temp_awake_only_bool</string>
+	<string name="preference_wifi_only_bool" translatable="false">global_temp_wifi_only_bool</string>
+	<string name="preference_update_rate_string" translatable="false">global_temp_update_rate_string</string>
+
+	<!-- END PREFERENCE STRINGS, DO NOT EDIT -->
+	
+	<string name="useDeviceSpecificDimensions_bool" translatable="false">global_dp_useDeviceSpecificDimensions_bool</string>
+	<string name="preference_useDeviceSpecificDimensions_bool" translatable="false">global_temp_dp_useDeviceSpecificDimensions_bool</string>
+	
+	<string name="orientationMode_int" translatable="false">global_dp_orientationMode_int</string>
+	<string name="preference_orientationMode_int" translatable="false">global_temp_dp_orientationMode_int</string>
+	
+	<string name="lastProfileSync_long" translatable="false">global_dp_lastProfileSync_long</string>
+	<string name="preference_lastProfileSync_long" translatable="false">global_temp_dp_lastProfileSync_long</string>
+	
+	<string name="deviceProfileSynced_bool" translatable="false">global_dp_deviceProfileSynced_bool</string>
+	<string name="preference_deviceProfileSynced_bool" translatable="false">global_temp_dp_deviceProfileSynced_bool</string>
+	
+	<string name="deviceProfileState_int" translatable="false">global_dp_%1$d_%2$d_%3$s_state_int</string>
+	<string name="preference_deviceProfileState_int" translatable="false">global_temp_dp_%1$d_%2$d_%3$s_state_int</string>
+	
+	<string name="deviceProfileStored_string" translatable="false">global_dp_stored_%1$d_%2$d_%3$s_string</string>
+	<string name="preference_deviceProfileStored_string" translatable="false">global_temp_dp_stored_%1$d_%2$d_%3$s_string</string>
+	
+	<string name="deviceProfile_string" translatable="false">global_dp_%1$d_%2$d_%3$s_string</string>
+	<string name="preference_deviceProfile_string" translatable="false">global_temp_dp_%1$d_%2$d_%3$s_string</string>
+
+	<string name="calibrationTarget_int" translatable="false">global_dp_calibrationTarget_int</string>
+	<string name="preference_calibrationTarget_int" translatable="false">global_temp_dp_calibrationTarget_int</string>
+	
+	<string name="calibrationState_int" translatable="false">global_dp_calibrationState_int</string>
+	<string name="preference_calibrationState_int" translatable="false">global_temp_dp_calibrationState_int</string>
+	
+	<string name="calibrationPortraitDimension_string" translatable="false">global_dp_calibrationPortraitDimension_string</string>
+	<string name="preference_calibrationPortraitDimension_string" translatable="false">global_temp_dp_calibrationPortraitDimension_string</string>
+	
+	<string name="calibrationLandscapeDimension_string" translatable="false">global_dp_calibrationLandscapeDimension_string</string>
+	<string name="preference_calibrationLandscapeDimension_string" translatable="false">global_temp_dp_calibrationLandscapeDimension_string</string>
+
+	<string name="contentDescriptionPortraitCalibrationImage" translatable="false">AF Weather Widget Calibration (Portrait)</string>
+	<string name="contentDescriptionLandscapeCalibrationImage" translatable="false">AF Weather Widget Calibration (Landscape)</string>
+	
+	<string name="contentDescriptionImage" translatable="false">AF Weather Widget</string>
+	<string name="contentDescriptionPortraitImage" translatable="false">AF Weather Widget (Portrait)</string>
+	<string name="contentDescriptionLandscapeImage" translatable="false">AF Weather Widget (Landscape)</string>
+	
+	<string name="calibrationIncrementSymbol" translatable="false">\u002B</string>
+	<string name="calibrationDecrementSymbol" translatable="false">\u2212</string>
+
+	<string name="bufferImageFileName" translatable="false">af_%1$d_%2$d_%3$s.png</string>
+
+	<!-- AF Wind Widget: wind and gusts -->
+	<string name="wind_enabled_bool" translatable="false">wind_enabled_bool</string>
+	<string name="wind_threshold_string" translatable="false">wind_threshold_string</string>
+	<string name="wind_color_int" translatable="false">wind_color_int</string>
+	<string name="gust_color_int" translatable="false">gust_color_int</string>
+	<string name="wind_strong_color_int" translatable="false">wind_strong_color_int</string>
+
+	<string name="ui_settings_category_wind">Wind</string>
+	<string name="wind_enabled_title">Show wind</string>
+	<string name="wind_enabled_summary_on">Wind and gusts shown</string>
+	<string name="wind_enabled_summary_off">Wind hidden</string>
+	<string name="wind_threshold_title">Strong wind threshold</string>
+	<string name="wind_threshold_summary">%1$s km/h</string>
+	<string name="wind_threshold_invalid_number_toast">The threshold must be a number.</string>
+	<string name="wind_threshold_invalid_range_toast">The threshold must be between 1 and 200 km/h.</string>
+	<string name="wind_color_title">Mean wind color</string>
+	<string name="gust_color_title">Gust color</string>
+	<string name="wind_strong_color_title">Color above threshold</string>
+	<string name="wind_top">%1$d–%2$d km/h</string>
+	<string name="wind_top_short">%1$d–%2$d</string>
+	<string name="wind_top_no_gust">%1$d km/h</string>
+	<!-- Settings backup and restore -->
+	<string name="export_settings_title">Back up settings</string>
+	<string name="export_settings_summary">Save the settings and locations to a file</string>
+	<string name="import_settings_title">Restore settings</string>
+	<string name="import_settings_summary">Load settings and locations from a backup file</string>
+	<string name="export_settings_done_toast">Settings saved</string>
+	<string name="export_settings_failed_toast">Could not save the settings</string>
+	<string name="import_settings_done_toast">Settings restored (%1$d locations added). Tap Apply Changes to use them.</string>
+	<string name="import_settings_failed_toast">This file is not an AF Wind settings backup</string>
+	<!-- Weather icons -->
+	<string name="icon_style_string" translatable="false">icon_style_string</string>
+	<string name="icon_color_int" translatable="false">icon_color_int</string>
+	<string name="ui_settings_category_icons">Weather icons</string>
+	<string name="icon_style_title">Icon style</string>
+	<string name="icon_color_title">Icon color (monochrome styles)</string>
+	<!-- Feels-like temperature and cloud cover -->
+	<string name="feels_like_enabled_bool" translatable="false">feels_like_enabled_bool</string>
+	<string name="cloud_cover_enabled_bool" translatable="false">cloud_cover_enabled_bool</string>
+	<string name="cloud_color_int" translatable="false">cloud_color_int</string>
+	<string name="ui_settings_category_extra">Feels-like and clouds</string>
+	<string name="feels_like_title">Show feels-like temperature</string>
+	<string name="feels_like_summary_on">Shaded area between real and feels-like temperature</string>
+	<string name="feels_like_summary_off">Hidden</string>
+	<string name="cloud_cover_title">Show cloud cover</string>
+	<string name="cloud_cover_summary_on">Grey veil from the top, lower when cloudier</string>
+	<string name="cloud_cover_summary_off">Hidden</string>
+	<string name="cloud_color_title">Cloud veil color</string>
+	<!-- Moon phases -->
+	<string name="moon_phases_enabled_bool" translatable="false">moon_phases_enabled_bool</string>
+	<string name="moon_phases_title">Show moon phases</string>
+	<string name="moon_phases_summary_on">Seven moons in the top line, today in the middle</string>
+	<string name="moon_phases_summary_off">Hidden</string>
+
+	<!-- AF Wind KMI: data sources -->
+	<string name="provider_auto">Auto (Météo-France models via Open-Meteo)</string>
+	<string name="provider_met">Norwegian Meteorological Institute (MET Norway)</string>
+	<string name="provider_kmi">KMI / IRM (Belgium, Netherlands, Luxembourg)</string>
+	<string name="widget_downloading">Downloading weather data…</string>
+	<string name="widget_parsing">Reading weather data…</string>
+	<string name="kmi_out_of_benelux">KMI has no forecast for this location (outside Belgium, the Netherlands and Luxembourg). Choose another location or data source.</string>
+	<!-- AF Wind KMI: location search -->
+	<string name="location_search_hint">City or village</string>
+	<string name="location_search_in">Search in:</string>
+	<string name="location_search_source_kmi">KMI / IRM cities (Belgium, Netherlands, Luxembourg)</string>
+	<string name="location_search_source_world">Worldwide (Open-Meteo geocoding)</string>
+	<!-- AF Wind KMI: graph length and scrolling -->
+	<string name="hour_width_string" translatable="false">hour_width_string</string>
+	<string name="hour_width_default" translatable="false">16</string>
+	<string name="hour_width_title">Width of one hour in the graph</string>
+	<string name="hour_width_fit">Fit to widget (no scrolling)</string>
+	<string name="hour_width_12">Narrow (12 dp per hour)</string>
+	<string name="hour_width_16">Normal (16 dp per hour)</string>
+	<string name="hour_width_20">Wide (20 dp per hour)</string>
+	<string name="hour_width_24">Very wide (24 dp per hour)</string>
+	<string name="graph_scroll_help_title">Graph length and scrolling</string>
+	<string name="graph_scroll_help_text">The graph shows all the hourly forecast the data source provides, up to 24 hours.\n
+		\n\u2022 When the whole forecast does not fit in the widget at the chosen hour width (Appearance \u2192 Graph), the graph can be scrolled: tap the left or right edge of the widget to move back or forward in time. Small arrows show in which direction more forecast is available.
+		\n\u2022 Tap the middle of the widget to open the settings.
+		\n\u2022 The graph goes back to the current hour at the next automatic update.
+	</string>
+	<string name="ui_settings_category_graph">Graph</string>
+	<string name="contentDescriptionScrollBack">Show earlier hours</string>
+	<string name="contentDescriptionScrollForward">Show later hours</string>
+
+	<!-- AF Wind KMI: data sources and licences (shown in the help screen) -->
+	<string name="licences_title">Data sources and licences</string>
+	<string name="licences_text">Weather data:
+		\n\u2022 Open-Meteo (https://open-meteo.com), data under CC BY 4.0, based on the models of Météo-France.
+		\n\u2022 MET Norway (https://api.met.no), data under CC BY 4.0 and NLOD 2.0. Sunrise and sunset times also come from MET Norway.
+		\n\u2022 KMI / IRM, Royal Meteorological Institute of Belgium (https://www.meteo.be). Data \u00A9 KMI/IRM, through the API of its mobile app, documented by the irm-kmi-api project (https://github.com/jdejaegh/irm-kmi-api). This app is not affiliated with or endorsed by KMI/IRM.
+		\n\u2022 Place search: Open-Meteo geocoding (GeoNames data, CC BY 4.0) and KMI.
+		\n\nThe data is shown as a graph; it is not changed except for unit conversions.
+		\n\nSoftware: AF Weather Widget by Gitsaibot and its forks (CC0 1.0). Libraries: AndroidX, Material Components for Android and Gson (Apache License 2.0).
+		\n\nIcons: MET Norway / Yr weather symbols (MIT), Meteocons by Bas Milius (MIT), Material Symbols by Google (Apache License 2.0).
+		\n\nSource code and full licence texts: %1$s</string>
+
+</resources>
