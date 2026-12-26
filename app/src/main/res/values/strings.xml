@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources xmlns:tools="http://schemas.android.com/tools" tools:ignore="TypographyEllipsis">
 
-    <string name="app_description">Weather widget showing detailed 24-hour forecasts with wind and gusts in a 4x1 format.</string>
+    <string name="app_description">Weather widget showing detailed 48-hour forecasts with wind and gusts in a 4x1 format.</string>
 
     <string name="widget_name" translatable="false">Graphy Weather</string>
     <string name="widget_loading">Loading weather...</string>
@@ -18,7 +18,7 @@
 	<string name="intro_text">After installing Graphy Weather, you must manually add the widget to your homescreen: When setting up a widget for the first time, the only thing which needs to be chosen is the location to view. The most recently saved settings will be used automatically when setting up a new widget. </string>
 
 	<!-- Temperature graph -->
-	<string name="temperature_graph_text">The temperature graph shows the temperature for the coming hours (all the hourly forecast of the data source, up to 24 hours), starting at the next full hour from the current time. NB:
+	<string name="temperature_graph_text">The temperature graph shows the temperature for the coming hours (all the hourly forecast of the data source, up to 48 hours), starting at the next full hour from the current time. NB:
 		For areas where data is only available in 3-hour intervals, the time axis will be aligned to match the available data.\n
 	</string>
 
@@ -356,7 +356,7 @@
 	<string name="hour_width_20">Wide (20 dp per hour)</string>
 	<string name="hour_width_24">Very wide (24 dp per hour)</string>
 	<string name="graph_scroll_help_title">Graph length and scrolling</string>
-	<string name="graph_scroll_help_text">The graph shows all the hourly forecast the data source provides, up to 24 hours.\n
+	<string name="graph_scroll_help_text">The graph shows all the hourly forecast the data source provides, up to 48 hours.\n
 		\n\u2022 When the whole forecast does not fit in the widget at the chosen hour width (Appearance \u2192 Graph), the graph can be scrolled: tap the left or right edge of the widget to move back or forward in time. Small arrows show in which direction more forecast is available.
 		\n\u2022 Tap the middle of the widget to open the settings.
 		\n\u2022 The graph goes back to the current hour at the next automatic update.
