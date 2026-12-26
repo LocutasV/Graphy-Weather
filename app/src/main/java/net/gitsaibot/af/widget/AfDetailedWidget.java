@@ -73,7 +73,7 @@ public class AfDetailedWidget {
 	/* Initial Properties */
 	
 	/** Longest forecast shown by the graph, in hours. */
-	public static final int MAX_HOURS = 24;
+	public static final int MAX_HOURS = 48;
 	/** Shortest graph, in hours (two icon slots). */
 	private static final int MIN_HOURS = 4;
 	
@@ -934,7 +934,7 @@ public class AfDetailedWidget {
 				? 1 : (int)Math.floor((float)mNumHoursBetweenSamples / hoursPerCell);
 		
 		// HARDCODED LIMIT
-		if (mNumHours == 24) {
+		if (mNumHours == 48) {
 			numCellsBetweenHorizontalLabels = lcap(numCellsBetweenHorizontalLabels, 2);
 		}
 		
