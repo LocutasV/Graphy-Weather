@@ -5,7 +5,7 @@
 <li>the <b>mean wind and the gusts</b> in km/h (two dots per hour linked by a line, with a strong wind threshold),</li>
 <li>weather symbols, day and night shading and, in the top line, the current wind, the location, the current temperature and the moon phases.</li>
 </ul>
-<p>The graph shows all the hourly forecast the data source provides, up to 24 hours. When it is longer than the widget, tap the left or right edge of the widget to scroll through it.</p>
+<p>The graph shows all the hourly forecast the data source provides, up to 48 hours. When it is longer than the widget, tap the left or right edge of the widget to scroll through it.</p>
 <p><b>Data sources</b> (chosen in the settings):</p>
 <ul>
 <li>Météo-France models (AROME, ARPEGE) through Open-Meteo &ndash; worldwide, default</li>
