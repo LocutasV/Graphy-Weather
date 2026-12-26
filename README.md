@@ -6,8 +6,9 @@ Fork of [AF Wind Widget](https://github.com/auborddulit/AF-Wind-Widget)
 (itself a fork of [AF Weather Widget](https://github.com/Gitsaibot/AF-Weather-Widget)):
 a compact graphical weather widget for Android showing **temperature, rain,
 mean wind and gusts**, with the **KMI / IRM** (Royal Meteorological Institute
-of Belgium) as an additional data source. **The modifications of this fork are entirely
-written by Claude AI**, since I have no experience programming for Android.
+of Belgium) as an additional data source.
+**The modifications of this fork are entirely written by Claude AI**,
+since I have no experience programming for Android.
 
 ## What this fork adds
 
@@ -21,7 +22,7 @@ written by Claude AI**, since I have no experience programming for Android.
   Open-Meteo geocoding. Locations found with the worldwide search also work
   with KMI (forecast by coordinates) as long as they are in the Benelux.
 - **Graph length = available forecast**: the graph shows all the hourly
-  forecast the source provides, up to 24 hours (KMI and Open-Meteo: 24 h).
+  forecast the source provides, up to 48 hours (KMI and Open-Meteo: 48 h).
 - **Scrollable graph**: setting *Appearance → Graph → Width of one hour*
   (default 16 dp). When the forecast is wider than the widget, tap the
   **left / right edge** of the widget to scroll back / forward (small arrows
